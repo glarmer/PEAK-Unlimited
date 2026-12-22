@@ -48,7 +48,7 @@ public class Option
         {
             BoolEntry = entry,
             IsDisabled = isDisabled ?? (() => false),
-            DisplayValue = () => entry.Value ? "ON" : "OFF"
+            DisplayValue = () => entry.Value ? MenuText.Pick("ON", "开") : MenuText.Pick("OFF", "关")
         };
     }
 
@@ -58,11 +58,7 @@ public class Option
         {
             StringEntry = entry,
             IsDisabled = isDisabled ?? (() => false),
-            DisplayValue = () =>
-            {
-                string[] strings = entry.Value.Split("/");
-                return strings.Length > 1 ? strings[^1].ToUpper() : entry.Value;
-            }
+            DisplayValue = () => MenuText.KeyName(entry.Value)
         };
     }
 

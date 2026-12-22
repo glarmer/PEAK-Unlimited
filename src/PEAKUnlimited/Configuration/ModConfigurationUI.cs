@@ -19,8 +19,8 @@ public class ModConfigurationUI : MenuWindow
     private GUIStyle _hintStyle;
     private GUIStyle _buttonStyle;
 
-    private string titleText = "PEAK Unlimited Settings | v" + Plugin.Version;
-    private string hintText = "Tab or ↑/↓:  Move • Enter/Click: Change • Scroll Wheel or ←/→ Arrows: Adjust Numerical Values • +/-: Scale Menu";
+    private string titleText;
+    private string hintText;
 
     private int RowHeight = 32;
     private int PanelWidth = 460;
@@ -75,44 +75,15 @@ public class ModConfigurationUI : MenuWindow
             if (w > maxWidth) maxWidth = w;
         }
 
-        int hintWidth = CalculateHintWidth();
-        maxWidth = Mathf.Max(maxWidth, hintWidth);
-
-        PanelWidth = Mathf.Clamp((int)maxWidth + Pad * 2, 460, Screen.width - Pad * 2);
+        // The hint has two explicit lines. Measure both in logical pixels before scaling.
+        float hintWidth = _hintStyle.CalcSize(new GUIContent(hintText)).x;
+        PanelWidth = Mathf.Max(460, Mathf.CeilToInt(Mathf.Max(maxWidth, hintWidth)) + Pad * 2);
     }
 
-    private int CalculateHintWidth()
+    private void Scale(int direction)
     {
-        float lineHeight = _hintStyle.CalcHeight(new GUIContent("Test"), 9999);
-        float maxAllowedHeight = lineHeight * 2;
-
-        int testWidth = 200;
-        while (testWidth < Screen.width - Pad * 2)
-        {
-            float h = _hintStyle.CalcHeight(new GUIContent(hintText), testWidth);
-            if (h <= maxAllowedHeight)
-                return testWidth;
-
-            testWidth += 20;
-        }
-
-        return Screen.width - Pad * 2;
-    }
-
-    private void Scale(int scale)
-    {
-        if (scale < 0 && HintFontSize < 2)
-        {
-            return;
-        }
-
-        TitleFontSize += scale * 2;
-        OptionFontSize += scale * 2;
-        HintFontSize += scale * 2;
-
-        RowHeight = OptionFontSize + 16;
-
-        CalculatePanelWidth();
+        var zoom = Plugin.ConfigurationHandler.MenuZoom;
+        zoom.Value = Mathf.Clamp(Mathf.Round(zoom.Value * 10f + direction) / 10f, 0.7f, 1.6f);
     }
 
     public void Init(List<Option> options)
@@ -120,7 +91,8 @@ public class ModConfigurationUI : MenuWindow
         _options = options ?? new List<Option>();
         _selectedIndex = 0;
 
-        hintText = $"{Plugin.ConfigurationHandler.ConfigMenuKey.Value.Split("/")[^1].ToUpper()}: Open/Close • Tab or ↑/↓:  Move • Enter/Click: Change • Scroll Wheel or ←/→ Arrows: Adjust Numerical Values • +/-: Scale Menu";
+        titleText = MenuText.Pick("PEAK Unlimited Settings", "多人房间设置") + " | v" + Plugin.Version;
+        hintText = MenuText.Hint(MenuText.KeyName(Plugin.ConfigurationHandler.ConfigMenuKey.Value));
     }
 
     private void EnsureStyles()
@@ -174,7 +146,7 @@ public class ModConfigurationUI : MenuWindow
                     Plugin.Logger.LogInfo($"Rebound {_bindingTarget.Label} to {controlPath}");
 
                     _waitingForBinding = false;
-                    hintText = $"{_bindingTarget.DisplayValue()}: Open/Close • Tab or ↑/↓:  Move • Enter/Click: Change • Scroll Wheel or ←/→ Arrows: Adjust Numerical Values • +/-: Scale Menu";
+                    hintText = MenuText.Hint(_bindingTarget.DisplayValue());
                     _bindingTarget = null;
 
                     break;
@@ -307,16 +279,46 @@ public class ModConfigurationUI : MenuWindow
         float hintHeight = _hintStyle.CalcHeight(new GUIContent(hintText), PanelWidth - Pad * 2);
 
         int panelHeight = Pad
-                          + (int)titleHeight
+                          + Mathf.CeilToInt(titleHeight)
                           + 8
                           + (int)rowsHeight
                           + Pad
-                          + (int)hintHeight
+                          + Mathf.CeilToInt(hintHeight)
                           + ButtonHeight
                           + ButtonHintSpacing
                           + Pad;
 
-        Rect panelRect = new Rect(20, 20, PanelWidth, panelHeight);
+        // Scale one logical coordinate space for drawing and IMGUI pointer hit testing.
+        const float margin = 20f;
+        float scale = CalculateScale(Screen.width, Screen.height, PanelWidth + 2 * margin,
+            panelHeight + 2 * margin, Plugin.ConfigurationHandler.MenuZoom.Value);
+        if (scale <= 0f) return;
+
+        var matrix = GUI.matrix;
+        var color = GUI.color;
+        var enabled = GUI.enabled;
+        try
+        {
+            GUI.matrix = matrix * Matrix4x4.Scale(new Vector3(scale, scale, 1f));
+            DrawPanel(new Rect(margin, margin, PanelWidth, panelHeight), titleHeight, hintHeight);
+        }
+        finally
+        {
+            GUI.matrix = matrix;
+            GUI.color = color;
+            GUI.enabled = enabled;
+        }
+    }
+
+    internal static float CalculateScale(int width, int height, float panelWidth, float panelHeight, float zoom)
+    {
+        float autoScale = Mathf.Max(1f, Mathf.Min(width / 1920f, height / 1080f));
+        float fit = Mathf.Min(width / panelWidth, height / panelHeight);
+        return Mathf.Min(autoScale * zoom, fit);
+    }
+
+    private void DrawPanel(Rect panelRect, float titleHeight, float hintHeight)
+    {
 
         GUI.color = new Color(0f, 0f, 0f, 0.75f);
         GUI.DrawTexture(panelRect, _whiteTex);
@@ -355,10 +357,10 @@ public class ModConfigurationUI : MenuWindow
 
             GUI.enabled = !option.IsDisabled();
 
-            if (option.Label == "Menu Key" && _waitingForBinding)
+            if (_waitingForBinding && option == _bindingTarget)
             {
                 DrawWaitingOverlay(rowRect);
-                GUI.Button(rowRect, "Press any key...", _rowStyle);
+                GUI.Button(rowRect, MenuText.Pick("Press any key...", "请按任意键…"), _rowStyle);
             }
             else if (GUI.Button(rowRect, $"{option.Label}: {option.DisplayValue()}", _rowStyle))
             {

@@ -107,18 +107,18 @@ public partial class Plugin : BaseUnityPlugin
         _modConfigurationUIComponent = _modUIGameObject.AddComponent<ModConfigurationUI>();
         _modConfigurationUIComponent.Init(new List<Option>
         {
-            Option.Int("Max Players", ConfigurationHandler.ConfigMaxPlayers, 1, 30, isDisabled: () => PhotonNetwork.InRoom),
-            Option.Bool("Extra Backpacks", ConfigurationHandler.ConfigExtraBackpacks, isDisabled: () => PhotonNetwork.InRoom && GameHandler.IsOnIsland),
-            Option.Bool("Extra Campfire Food", ConfigurationHandler.ConfigExtraMarshmallows, isDisabled: () => PhotonNetwork.InRoom && GameHandler.IsOnIsland),
-            Option.Float("Hot Dog Chance", ConfigurationHandler.ConfigHotDogChance, 0f, 1f, 0.005f, isDisabled: () => PhotonNetwork.InRoom && GameHandler.IsOnIsland),
-            Option.Bool("Late Join Campfire Food", ConfigurationHandler.ConfigLateMarshmallows, isDisabled: () => PhotonNetwork.InRoom && GameHandler.IsOnIsland),
-            Option.Bool("Host Locked Kiosk", ConfigurationHandler.ConfigLockKiosk, isDisabled: () => PhotonNetwork.InRoom && GameHandler.IsOnIsland),
-            Option.Bool("Lobby Details", ConfigurationHandler.ConfigLobbyDetails, isDisabled: () => PhotonNetwork.InRoom && GameHandler.IsOnIsland),
-            Option.Int("Cheat Campfire Food", ConfigurationHandler.ConfigCheatExtraMarshmallows, 0, 30, isDisabled: () => PhotonNetwork.InRoom && GameHandler.IsOnIsland),
-            Option.Int("Cheat Backpacks", ConfigurationHandler.ConfigCheatExtraBackpacks, 0, 10, isDisabled: () => PhotonNetwork.InRoom && GameHandler.IsOnIsland),
-            Option.Bool("Experimental: Fix Voice Chat", ConfigurationHandler.ConfigVoiceFix, isDisabled: () => PhotonNetwork.InRoom),
-            Option.Bool("Experimental: All Scouts in Helicopter", ConfigurationHandler.ConfigAllScoutsHelicopter, isDisabled: () => PhotonNetwork.InRoom),
-            Option.InputAction("Menu Key", ConfigurationHandler.ConfigMenuKey)
+            Option.Int(MenuText.Pick("Max Players", "人数上限"), ConfigurationHandler.ConfigMaxPlayers, 1, 30, isDisabled: () => PhotonNetwork.InRoom),
+            Option.Bool(MenuText.Pick("Extra Backpacks", "额外背包"), ConfigurationHandler.ConfigExtraBackpacks, isDisabled: () => PhotonNetwork.InRoom && GameHandler.IsOnIsland),
+            Option.Bool(MenuText.Pick("Extra Campfire Food", "额外营火食物"), ConfigurationHandler.ConfigExtraMarshmallows, isDisabled: () => PhotonNetwork.InRoom && GameHandler.IsOnIsland),
+            Option.Float(MenuText.Pick("Hot Dog Chance", "热狗概率"), ConfigurationHandler.ConfigHotDogChance, 0f, 1f, 0.005f, isDisabled: () => PhotonNetwork.InRoom && GameHandler.IsOnIsland),
+            Option.Bool(MenuText.Pick("Late Join Campfire Food", "中途加入补充食物"), ConfigurationHandler.ConfigLateMarshmallows, isDisabled: () => PhotonNetwork.InRoom && GameHandler.IsOnIsland),
+            Option.Bool(MenuText.Pick("Host Locked Kiosk", "仅房主可开局"), ConfigurationHandler.ConfigLockKiosk, isDisabled: () => PhotonNetwork.InRoom && GameHandler.IsOnIsland),
+            Option.Bool(MenuText.Pick("Lobby Details", "显示房间信息"), ConfigurationHandler.ConfigLobbyDetails, isDisabled: () => PhotonNetwork.InRoom && GameHandler.IsOnIsland),
+            Option.Int(MenuText.Pick("Cheat Campfire Food", "指定营火食物数量"), ConfigurationHandler.ConfigCheatExtraMarshmallows, 0, 30, isDisabled: () => PhotonNetwork.InRoom && GameHandler.IsOnIsland),
+            Option.Int(MenuText.Pick("Cheat Backpacks", "指定背包数量"), ConfigurationHandler.ConfigCheatExtraBackpacks, 0, 10, isDisabled: () => PhotonNetwork.InRoom && GameHandler.IsOnIsland),
+            Option.Bool(MenuText.Pick("Experimental: Fix Voice Chat", "语音修复（实验）"), ConfigurationHandler.ConfigVoiceFix, isDisabled: () => PhotonNetwork.InRoom),
+            Option.Bool(MenuText.Pick("Experimental: All Scouts in Helicopter", "全员登机（实验）"), ConfigurationHandler.ConfigAllScoutsHelicopter, isDisabled: () => PhotonNetwork.InRoom),
+            Option.InputAction(MenuText.Pick("Menu Key", "菜单快捷键"), ConfigurationHandler.ConfigMenuKey)
         });
         
         #if DEBUG

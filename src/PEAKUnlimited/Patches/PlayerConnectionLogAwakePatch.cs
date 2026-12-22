@@ -16,62 +16,62 @@ public class PlayerConnectionLogAwakePatch
         if (!isHost) return;
         if (GameObject.Find("AirportGateKiosk") == null) return;
         
-        __instance.AddMessage($"{__instance.GetColorTag(__instance.joinedColor)} Lobby started with: </color>{__instance.GetColorTag(__instance.userColor)} PEAK Unlimited </color>");
+        __instance.AddMessage($"{__instance.GetColorTag(__instance.joinedColor)} {MenuText.Pick("Lobby started with:", "房间已启用：")} </color>{__instance.GetColorTag(__instance.userColor)} PEAK Unlimited </color>");
 
         if (Plugin.ConfigurationHandler.IsLobbyDetailsEnabled)
         {
             __instance.AddMessage(
-                $"{__instance.GetColorTag(__instance.joinedColor)} Max players: </color>{__instance.GetColorTag(__instance.userColor)} {ConfigurationHandler.ConfigMaxPlayers.Value} </color>");
+                $"{__instance.GetColorTag(__instance.joinedColor)} {MenuText.Pick("Max players:", "人数上限：")} </color>{__instance.GetColorTag(__instance.userColor)} {ConfigurationHandler.ConfigMaxPlayers.Value} </color>");
 
-            string isEnabled = "Enabled";
+            string isEnabled = MenuText.Pick("Enabled", "开启");
             if (!Plugin.ConfigurationHandler.IsExtraMarshmallowsEnabled)
             {
-                isEnabled = "Disabled";
+                isEnabled = MenuText.Pick("Disabled", "关闭");
             }
 
             __instance.AddMessage(
-                $"{__instance.GetColorTag(__instance.joinedColor)} Extra marshmallows: </color>{__instance.GetColorTag(__instance.userColor)} {isEnabled} </color>");
+                $"{__instance.GetColorTag(__instance.joinedColor)} {MenuText.Pick("Extra marshmallows:", "额外棉花糖：")} </color>{__instance.GetColorTag(__instance.userColor)} {isEnabled} </color>");
 
-            isEnabled = "Enabled";
+            isEnabled = MenuText.Pick("Enabled", "开启");
             if (!Plugin.ConfigurationHandler.IsExtraBackpacksEnabled)
             {
-                isEnabled = "Disabled";
+                isEnabled = MenuText.Pick("Disabled", "关闭");
             }
 
             __instance.AddMessage(
-                $"{__instance.GetColorTag(__instance.joinedColor)} Extra backpacks: </color>{__instance.GetColorTag(__instance.userColor)} {isEnabled} </color>");
+                $"{__instance.GetColorTag(__instance.joinedColor)} {MenuText.Pick("Extra backpacks:", "额外背包：")} </color>{__instance.GetColorTag(__instance.userColor)} {isEnabled} </color>");
 
-            isEnabled = "Enabled";
+            isEnabled = MenuText.Pick("Enabled", "开启");
             if (!Plugin.ConfigurationHandler.IsLateMarshmallowsEnabled)
             {
-                isEnabled = "Disabled";
+                isEnabled = MenuText.Pick("Disabled", "关闭");
             }
 
             __instance.AddMessage(
-                $"{__instance.GetColorTag(__instance.joinedColor)} Late join marshmallows: </color>{__instance.GetColorTag(__instance.userColor)} {isEnabled} </color>");
+                $"{__instance.GetColorTag(__instance.joinedColor)} {MenuText.Pick("Late join marshmallows:", "中途加入补充棉花糖：")} </color>{__instance.GetColorTag(__instance.userColor)} {isEnabled} </color>");
 
             
-            isEnabled = "Enabled";
+            isEnabled = MenuText.Pick("Enabled", "开启");
             if (!Plugin.ConfigurationHandler.LockKiosk)
             {
-                isEnabled = "Disabled";
+                isEnabled = MenuText.Pick("Disabled", "关闭");
             }
 
             __instance.AddMessage(
-                $"{__instance.GetColorTag(__instance.joinedColor)} Host only kiosk: </color>{__instance.GetColorTag(__instance.userColor)} {isEnabled} </color>");
+                $"{__instance.GetColorTag(__instance.joinedColor)} {MenuText.Pick("Host only kiosk:", "仅房主可开局：")} </color>{__instance.GetColorTag(__instance.userColor)} {isEnabled} </color>");
             if (Plugin.ConfigurationHandler.CheatMarshmallows > 0)
             {
                 __instance.AddMessage(
-                    $"{__instance.GetColorTag(__instance.joinedColor)} Cheat marshmallows: </color>{__instance.GetColorTag(__instance.userColor)} {Plugin.ConfigurationHandler.CheatMarshmallows} </color>");
+                    $"{__instance.GetColorTag(__instance.joinedColor)} {MenuText.Pick("Cheat marshmallows:", "指定棉花糖数量：")} </color>{__instance.GetColorTag(__instance.userColor)} {Plugin.ConfigurationHandler.CheatMarshmallows} </color>");
             }
             if (Plugin.ConfigurationHandler.CheatBackpacks > 0)
             {
                 __instance.AddMessage(
-                    $"{__instance.GetColorTag(__instance.joinedColor)} Cheat backpacks: </color>{__instance.GetColorTag(__instance.userColor)} {Plugin.ConfigurationHandler.CheatBackpacks} </color>");
+                    $"{__instance.GetColorTag(__instance.joinedColor)} {MenuText.Pick("Cheat backpacks:", "指定背包数量：")} </color>{__instance.GetColorTag(__instance.userColor)} {Plugin.ConfigurationHandler.CheatBackpacks} </color>");
             }
         }
         
-        __instance.AddMessage($"{__instance.GetColorTag(__instance.joinedColor)} Configure PEAK Unlimited with: </color>{__instance.GetColorTag(__instance.userColor)} F2 </color>");
+        __instance.AddMessage($"{__instance.GetColorTag(__instance.joinedColor)} {MenuText.Pick("Configure PEAK Unlimited with:", "房间设置快捷键：")} </color>{__instance.GetColorTag(__instance.userColor)} {MenuText.KeyName(Plugin.ConfigurationHandler.ConfigMenuKey.Value)} </color>");
 
     }
 }
