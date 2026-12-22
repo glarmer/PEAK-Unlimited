@@ -23,6 +23,9 @@ Introducing, "PEAK Unlimited", a mod for PEAK which raises the lobby max player 
 ## Configuration
 - You can open the in game mod menu with F2 - all options can be changed here.
 - The mod menu's keybind can be changed both in the menu and from the configuration file
+- The menu scales with resolution. Use **+ / -** to adjust the entire panel; your zoom is saved.
+- In `BepInEx/config/PEAKUnlimited.cfg`, set `[Interface]` → `Language` to `Auto`, `English`, or `SimplifiedChinese`, then restart. Auto uses Simplified Chinese on Simplified Chinese systems and English otherwise.
+- 简体中文：在配置文件的 `[Interface]` 下设置 `Language = SimplifiedChinese`，重启生效。用 **+ / -** 调整菜单大小。
 - Configuration can be found at: (steam directory)\PEAK\BepInEx\config\PeakUnlimited.cfg
 - The extra marshmallows feature may be turned off in the configuration! (It is on by default)
 - The default max is 20, I would recommend lowering this value in the configuration if you know you won't be playing with this many people
