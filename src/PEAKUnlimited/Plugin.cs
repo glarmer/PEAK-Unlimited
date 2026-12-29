@@ -6,6 +6,7 @@ using HarmonyLib;
 using Peak.Network;
 using PEAKUnlimited.Configuration;
 using PEAKUnlimited.LobbyMenu;
+using PEAKUnlimited.Localisation;
 using PEAKUnlimited.Patches;
 using PEAKUnlimited.Patches.Voice;
 using PEAKUnlimited.Util.Debugging;
@@ -100,6 +101,9 @@ public partial class Plugin : BaseUnityPlugin
         
         _harmony.PatchAll(typeof(PeakHandlerPatches));
         UnlimitedLogger.GetInstance().DebugMessage(LogLevel.Info,DebugLogType.PatchingLogic,"Helicopter patches successful!");
+        
+        //Load localisations
+        LocalisationLoader.LoadLocalisations();
         
         //Mod Configuration Menu
         _modUIGameObject = new GameObject("PEAKUnlimitedUI");

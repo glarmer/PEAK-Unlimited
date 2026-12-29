@@ -1,4 +1,4 @@
-, BRPortuguês (BRPortuguese),汉语 (ChineseSimplified),(漢語) ChineseTraditional,English,Français (French),Deutsh (German),Italiano (Italian),日本語(Japanese),한국어 (Korean),Polski (Polish),Русский (Russian),EspañolLatAm (SpanishLatAm),EspañolEspaña (SpanishSpanish),Türkçe (Turkish),Українська (Ukrainian)
+String, BRPortuguês (BRPortuguese),汉语 (ChineseSimplified),(漢語) ChineseTraditional,English,Français (French),Deutsh (German),Italiano (Italian),日本語(Japanese),한국어 (Korean),Polski (Polish),Русский (Russian),EspañolLatAm (SpanishLatAm),EspañolEspaña (SpanishSpanish),Türkçe (Turkish),Українська (Ukrainian)
 config_menu_hint_text,,,,: Open/Close • Tab or ↑/↓:  Move • Enter/Click: Change • Scroll Wheel or ←/→ Arrows: Adjust Numerical Values • +/-: Scale Menu,,,,,,,,,,,
 config_menu_title_text,,,,PEAK Unlimited Settings,,,,,,,,,,,
 options_max_players,,,,Max Players,,,,,,,,,,,
