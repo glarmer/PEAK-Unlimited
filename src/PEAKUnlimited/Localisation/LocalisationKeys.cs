@@ -6,6 +6,7 @@ public static class LocalisationKeys
     {
         public const string Hint = "config_menu_hint_text";
         public const string Title = "config_menu_title_text";
+        public const string AnyKey = "config_menu_press_any_key";
     }
 
     public static class Options
