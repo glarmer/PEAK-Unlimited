@@ -12,7 +12,7 @@ public static class LocalisationLoader
     {
         UnlimitedLogger.GetInstance().DebugMessage(LogLevel.Info,DebugLogType.LocalisationLogic,"LocalisationLoader starting...");
         using Stream stream = typeof(LocalisationLoader).Assembly.GetManifestResourceStream("Localisations.csv");
-        using var reader = new StreamReader(stream);
+        using StreamReader reader = new StreamReader(stream);
         UnlimitedLogger.GetInstance().DebugMessage(LogLevel.Info,DebugLogType.LocalisationLogic,"CSV found and opened, proceeding to read localisations");
         while (reader.ReadLine() is string line)
         {

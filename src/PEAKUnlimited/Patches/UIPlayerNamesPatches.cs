@@ -15,7 +15,7 @@ class UIPlayerNamesPatches
         if (instance.playerNameText == null || instance.playerNameText.Length >= targetSize)
             return;
 
-        var oldArray = instance.playerNameText;
+        PlayerName[] oldArray = instance.playerNameText;
         int oldLength = oldArray.Length;
 
         PlayerName template = oldArray[0];

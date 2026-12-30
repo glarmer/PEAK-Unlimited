@@ -12,7 +12,7 @@ public class WaitingForPlayersUIPatch : MonoBehaviour
     {
         if (__instance.scoutImages.Length >= Character.AllCharacters.Count)
             return;
-        var newScoutImages = new Image[Character.AllCharacters.Count];
+        Image[] newScoutImages = new Image[Character.AllCharacters.Count];
         Image original = __instance.scoutImages[0];
         for (int i = 0; i < Character.AllCharacters.Count; i++)
         {

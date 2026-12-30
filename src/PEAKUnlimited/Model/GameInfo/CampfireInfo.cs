@@ -10,7 +10,7 @@ namespace PEAKUnlimited.Model.GameInfo
         /// <inheritdoc/>
         public string GetInfoMessage(Campfire gameInstance)
         {
-            var infoStringBuilder = new StringBuilder();
+            StringBuilder infoStringBuilder = new StringBuilder();
 
             infoStringBuilder.AppendLine("Campfire Info:");
             infoStringBuilder.AppendLine($"- Next Segment: {gameInstance.advanceToSegment.ToString()}");

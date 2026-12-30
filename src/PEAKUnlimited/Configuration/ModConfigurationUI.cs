@@ -4,6 +4,7 @@ using PEAKUnlimited.Localisation;
 using PEAKUnlimited.Util.Debugging;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.InputSystem.Controls;
 
 namespace PEAKUnlimited.Configuration;
 
@@ -72,7 +73,7 @@ public class ModConfigurationUI : MenuWindow
     {
         float maxWidth = _titleStyle.CalcSize(new GUIContent(titleText)).x;
 
-        foreach (var option in _options)
+        foreach (Option option in _options)
         {
             float w = _rowStyle.CalcSize(new GUIContent($"{option.Label}: {option.DisplayValue()}")).x;
             if (w > maxWidth) maxWidth = w;
@@ -167,7 +168,7 @@ public class ModConfigurationUI : MenuWindow
     {
         if (_waitingForBinding && Keyboard.current.anyKey.wasPressedThisFrame)
         {
-            foreach (var key in Keyboard.current.allKeys)
+            foreach (KeyControl key in Keyboard.current.allKeys)
             {
                 if (key.wasPressedThisFrame)
                 {
@@ -229,7 +230,7 @@ public class ModConfigurationUI : MenuWindow
 
     private void ToggleSelected()
     {
-        var option = _options[_selectedIndex];
+        Option option = _options[_selectedIndex];
         if (option.IsDisabled()) return;
 
         switch (option.Type)
@@ -259,7 +260,7 @@ public class ModConfigurationUI : MenuWindow
 
     private void AdjustNumerical(int delta)
     {
-        var option = _options[_selectedIndex];
+        Option option = _options[_selectedIndex];
         if (option.IsDisabled()) return;
 
         if (option.Type == Option.OptionType.Int)
@@ -325,7 +326,7 @@ public class ModConfigurationUI : MenuWindow
         GUI.DrawTexture(panelRect, _whiteTex);
         GUI.color = Color.white;
 
-        var titleRect = new Rect(
+        Rect titleRect = new Rect(
             panelRect.x + Pad,
             panelRect.y + Pad,
             panelRect.width - Pad * 2,
@@ -338,14 +339,14 @@ public class ModConfigurationUI : MenuWindow
 
         for (int i = 0; i < _options.Count; i++)
         {
-            var rowRect = new Rect(
+            Rect rowRect = new Rect(
                 panelRect.x + Pad,
                 y,
                 panelRect.width - Pad * 2,
                 RowHeight
             );
 
-            var option = _options[i];
+            Option option = _options[i];
 
             bool hover = rowRect.Contains(Event.current.mousePosition);
             if (hover && !option.IsDisabled())
@@ -374,7 +375,7 @@ public class ModConfigurationUI : MenuWindow
             y += RowHeight + 4;
         }
 
-        var hintRect = new Rect(
+        Rect hintRect = new Rect(
             panelRect.x + Pad,
             y + Pad,
             panelRect.width - Pad * 2,

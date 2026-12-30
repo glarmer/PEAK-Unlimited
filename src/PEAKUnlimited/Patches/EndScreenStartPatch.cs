@@ -16,11 +16,11 @@ public class EndScreenStartPatch : MonoBehaviour
             if (playerCount <= Plugin.VanillaMaxPlayers)
                 return;
 
-            var newScoutWindows = new EndScreenScoutWindow[playerCount];
-            var newScouts = new Image[playerCount];
-            var newScoutsAtPeak = new Image[playerCount];
-            var newOldPip = new Image[playerCount];
-            var newScoutLines = new Transform[playerCount];
+            EndScreenScoutWindow[] newScoutWindows = new EndScreenScoutWindow[playerCount];
+            Image[] newScouts = new Image[playerCount];
+            Image[] newScoutsAtPeak = new Image[playerCount];
+            Image[] newOldPip = new Image[playerCount];
+            Transform[] newScoutLines = new Transform[playerCount];
 
             for (int i = 0; i < playerCount; i++)
             {

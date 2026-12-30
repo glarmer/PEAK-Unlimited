@@ -34,7 +34,7 @@ public class UnlimitedLogger
         
         foreach (string logTypeName in logTypesNames)
         {
-            if (Enum.TryParse<DebugLogType>(logTypeName, ignoreCase: true, out var logType))
+            if (Enum.TryParse<DebugLogType>(logTypeName, ignoreCase: true, out DebugLogType logType))
             {
                 _logTypeMap.Add(logType);
             }

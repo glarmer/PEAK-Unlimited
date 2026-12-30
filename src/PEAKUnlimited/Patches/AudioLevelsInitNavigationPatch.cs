@@ -26,7 +26,7 @@ public class AudioLevelsInitNavigationPatch
 
         UnlimitedLogger.GetInstance().DebugMessage(LogLevel.Info, DebugLogType.AudioSliderLogic, $"Adding sliders: {existing} -> {max}");
         
-        var template = __instance.sliders.FirstOrDefault()?.gameObject;
+        GameObject template = __instance.sliders.FirstOrDefault()?.gameObject;
         if (template == null)
             return;
 
@@ -42,10 +42,10 @@ public class AudioLevelsInitNavigationPatch
 
         for (int i = 0; i < toAdd; i++)
         {
-            var go = Object.Instantiate(template, template.transform.parent);
+            GameObject go = Object.Instantiate(template, template.transform.parent);
             go.name = $"AudioLevelSlider ({existing + i})";
 
-            var slider = go.GetComponent<AudioLevelSlider>();
+            AudioLevelSlider slider = go.GetComponent<AudioLevelSlider>();
             instance.sliders.Add(slider);
 
             slider.Init(PhotonNetwork.LocalPlayer);
@@ -54,16 +54,16 @@ public class AudioLevelsInitNavigationPatch
     
     private static void SetupAudioLevelsScroll()
     {
-        var audioLevels = GameObject.Find("AudioLevels");
+        GameObject audioLevels = GameObject.Find("AudioLevels");
         if (audioLevels == null) return;
 
         if (audioLevels.transform.parent?.name == "AudioLevelsScroll")
             return;
 
-        var scrollGameObject = CreateScrollRoot(audioLevels);
-        var viewport = CreateViewport(scrollGameObject);
-        var contentRectTransform = MoveContent(audioLevels, viewport);
-        var scroll = ConfigureScroll(scrollGameObject, viewport, contentRectTransform);
+        GameObject scrollGameObject = CreateScrollRoot(audioLevels);
+        GameObject viewport = CreateViewport(scrollGameObject);
+        RectTransform contentRectTransform = MoveContent(audioLevels, viewport);
+        ScrollRect scroll = ConfigureScroll(scrollGameObject, viewport, contentRectTransform);
 
         CreateScrollbar(scrollGameObject, scroll);
         ConfigureLayout(audioLevels);
@@ -79,10 +79,10 @@ public class AudioLevelsInitNavigationPatch
     
     private static GameObject CreateScrollRoot(GameObject audioLevels)
     {
-        var audioScrollBarGameObject = new GameObject("AudioLevelsScroll", typeof(RectTransform), typeof(ScrollRect));
+        GameObject audioScrollBarGameObject = new GameObject("AudioLevelsScroll", typeof(RectTransform), typeof(ScrollRect));
         audioScrollBarGameObject.transform.SetParent(audioLevels.transform.parent, false);
 
-        var scrollRectTransform = audioScrollBarGameObject.GetComponent<RectTransform>();
+        RectTransform scrollRectTransform = audioScrollBarGameObject.GetComponent<RectTransform>();
         scrollRectTransform.anchorMin = new Vector2(1, 0);
         scrollRectTransform.anchorMax = new Vector2(1, 1);
         scrollRectTransform.pivot = new Vector2(1, 1);
@@ -94,10 +94,10 @@ public class AudioLevelsInitNavigationPatch
 
     private static GameObject CreateViewport(GameObject scrollGameObject)
     {
-        var viewport = new GameObject("Viewport", typeof(RectTransform), typeof(Image), typeof(Mask));
+        GameObject viewport = new GameObject("Viewport", typeof(RectTransform), typeof(Image), typeof(Mask));
         viewport.transform.SetParent(scrollGameObject.transform, false);
 
-        var viewportRectTransform = viewport.GetComponent<RectTransform>();
+        RectTransform viewportRectTransform = viewport.GetComponent<RectTransform>();
         viewportRectTransform.anchorMin = Vector2.zero;
         viewportRectTransform.anchorMax = Vector2.one;
         viewportRectTransform.offsetMin = Vector2.zero;
@@ -113,7 +113,7 @@ public class AudioLevelsInitNavigationPatch
     {
         audioLevels.transform.SetParent(viewport.transform, false);
 
-        var audioLevelsRectTransform = audioLevels.GetComponent<RectTransform>();
+        RectTransform audioLevelsRectTransform = audioLevels.GetComponent<RectTransform>();
         audioLevelsRectTransform.anchorMin = new Vector2(0, 1);
         audioLevelsRectTransform.anchorMax = new Vector2(1, 1);
         audioLevelsRectTransform.pivot = new Vector2(0.5f, 1);
@@ -126,7 +126,7 @@ public class AudioLevelsInitNavigationPatch
 
     private static ScrollRect ConfigureScroll(GameObject scrollGameObject, GameObject viewport, RectTransform rectTransform)
     {
-        var scroll = scrollGameObject.GetComponent<ScrollRect>();
+        ScrollRect scroll = scrollGameObject.GetComponent<ScrollRect>();
         scroll.viewport = viewport.GetComponent<RectTransform>();
         scroll.content = rectTransform;
         scroll.horizontal = false;
@@ -142,20 +142,20 @@ public class AudioLevelsInitNavigationPatch
 
     private static void CreateScrollbar(GameObject scrollGameObject, ScrollRect scrollRect)
     {
-        var scrollBarGameObject = new GameObject("Scrollbar", typeof(RectTransform), typeof(Image), typeof(Scrollbar));
+        GameObject scrollBarGameObject = new GameObject("Scrollbar", typeof(RectTransform), typeof(Image), typeof(Scrollbar));
         scrollBarGameObject.transform.SetParent(scrollGameObject.transform, false);
 
-        var rt = scrollBarGameObject.GetComponent<RectTransform>();
+        RectTransform rt = scrollBarGameObject.GetComponent<RectTransform>();
         rt.anchorMin = new Vector2(1, 0);
         rt.anchorMax = new Vector2(1, 1);
         rt.sizeDelta = new Vector2(20, 0);
 
         scrollBarGameObject.GetComponent<Image>().color = new Color(0, 0, 0, 0.3f);
 
-        var handle = new GameObject("Handle", typeof(RectTransform), typeof(Image));
+        GameObject handle = new GameObject("Handle", typeof(RectTransform), typeof(Image));
         handle.transform.SetParent(scrollBarGameObject.transform, false);
 
-        var handleRT = handle.GetComponent<RectTransform>();
+        RectTransform handleRT = handle.GetComponent<RectTransform>();
         handleRT.anchorMin = Vector2.zero;
         handleRT.anchorMax = Vector2.one;
         handleRT.offsetMin = new Vector2(4, 4);
@@ -163,7 +163,7 @@ public class AudioLevelsInitNavigationPatch
 
         handle.GetComponent<Image>().color = new Color(1, 1, 1, 0.55f);
 
-        var scrollbar = scrollBarGameObject.GetComponent<Scrollbar>();
+        Scrollbar scrollbar = scrollBarGameObject.GetComponent<Scrollbar>();
         scrollbar.direction = Scrollbar.Direction.BottomToTop;
         scrollbar.handleRect = handleRT;
         scrollbar.targetGraphic = handle.GetComponent<Image>();
@@ -174,25 +174,25 @@ public class AudioLevelsInitNavigationPatch
 
     private static void ConfigureLayout(GameObject audioLevels)
     {
-        var layout = audioLevels.GetComponent<VerticalLayoutGroup>();
+        VerticalLayoutGroup layout = audioLevels.GetComponent<VerticalLayoutGroup>();
         if (layout != null)
         {
             layout.padding.right = 50;
             layout.enabled = true;
         }
 
-        var fitter = audioLevels.GetComponent<ContentSizeFitter>() ??
-                     audioLevels.AddComponent<ContentSizeFitter>();
+        ContentSizeFitter fitter = audioLevels.GetComponent<ContentSizeFitter>() ??
+                                   audioLevels.AddComponent<ContentSizeFitter>();
 
         fitter.verticalFit = ContentSizeFitter.FitMode.PreferredSize;
     }
 
     private static void ForwardScrollEvents(GameObject audioLevels, ScrollRect scroll)
     {
-        foreach (var t in audioLevels.GetComponentsInChildren<Transform>(true))
+        foreach (Transform t in audioLevels.GetComponentsInChildren<Transform>(true))
         {
-            var f = t.GetComponent<AudioLevelSliderScrollForwarder>() ??
-                    t.gameObject.AddComponent<AudioLevelSliderScrollForwarder>();
+            AudioLevelSliderScrollForwarder f = t.GetComponent<AudioLevelSliderScrollForwarder>() ??
+                                                t.gameObject.AddComponent<AudioLevelSliderScrollForwarder>();
 
             f.SetScroll(scroll);
         }

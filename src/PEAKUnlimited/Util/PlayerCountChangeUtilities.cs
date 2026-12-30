@@ -1,7 +1,9 @@
 using System;
+using System.Collections.Generic;
 using BepInEx.Logging;
 using PEAKUnlimited.Util.Debugging;
 using Photon.Pun;
+using UnityEngine;
 
 namespace PEAKUnlimited.Util;
 
@@ -44,11 +46,11 @@ public static class PlayerCountChangeUtilities
         if (PhotonNetwork.IsMasterClient && Plugin.ConfigurationHandler.CheatMarshmallows == 0)
         {
             //Delete existing marshmallows
-            foreach (var campfireMarshmallows in Plugin.Marshmallows)
+            foreach (KeyValuePair<Campfire, HashSet<GameObject>> campfireMarshmallows in Plugin.Marshmallows)
             {
                 if (campfireMarshmallows.Key.advanceToSegment > segment)
                 {
-                    foreach (var marshmallow in campfireMarshmallows.Value)
+                    foreach (GameObject marshmallow in campfireMarshmallows.Value)
                     {
                         if (marshmallow == null) continue;
                         PhotonNetwork.Destroy(marshmallow);

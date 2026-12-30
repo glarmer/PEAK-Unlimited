@@ -31,14 +31,14 @@ public class PeakHandlerPatches
             return;
         }
 
-        var oldRefs = __instance.cutsceneScoutRefs;
-        var oldAnims = __instance.cutsceneScoutAnims;
+        CustomizationRefs[] oldRefs = __instance.cutsceneScoutRefs;
+        EndCutsceneScoutHelper[] oldAnims = __instance.cutsceneScoutAnims;
 
-        var templateRoot = oldRefs[0].transform.parent.gameObject;
-        var parent = templateRoot.transform.parent;
+        GameObject templateRoot = oldRefs[0].transform.parent.gameObject;
+        Transform parent = templateRoot.transform.parent;
 
-        var newRefs = new CustomizationRefs[maxPlayers];
-        var newAnims = new EndCutsceneScoutHelper[maxPlayers];
+        CustomizationRefs[] newRefs = new CustomizationRefs[maxPlayers];
+        EndCutsceneScoutHelper[] newAnims = new EndCutsceneScoutHelper[maxPlayers];
         
         for (int i = 0; i < oldRefs.Length; i++)
         {
@@ -50,11 +50,11 @@ public class PeakHandlerPatches
         {
             UnlimitedLogger.GetInstance().DebugMessage(LogLevel.Info, DebugLogType.PatchingLogic, $"Creating a clone: P ({i + 1})");
 
-            var cloneRoot = Object.Instantiate(templateRoot, parent);
+            GameObject cloneRoot = Object.Instantiate(templateRoot, parent);
             cloneRoot.name = $"P ({i + 1})";
 
-            var cloneRef = cloneRoot.GetComponentInChildren<CustomizationRefs>(true);
-            var cloneAnim = cloneRoot.GetComponentInChildren<EndCutsceneScoutHelper>(true);
+            CustomizationRefs cloneRef = cloneRoot.GetComponentInChildren<CustomizationRefs>(true);
+            EndCutsceneScoutHelper cloneAnim = cloneRoot.GetComponentInChildren<EndCutsceneScoutHelper>(true);
             
             cloneRef.transform.name = $"Scout P{i + 1} Sit";
 
@@ -86,7 +86,7 @@ public class PeakHandlerPatches
 
         UnlimitedLogger.GetInstance().DebugMessage(LogLevel.Info, DebugLogType.PatchingLogic, $"Total characters passed in: {characters.Count}");
 
-        var valid = characters
+        List<Character> valid = characters
             .Where(c => c.refs.stats.won)
             .OrderBy(c => c.photonView.ViewID)
             .ToList();
@@ -99,7 +99,7 @@ public class PeakHandlerPatches
             return;
         }
 
-        var localMouths = (List<AnimatedMouth>)AccessTools
+        List<AnimatedMouth> localMouths = (List<AnimatedMouth>)AccessTools
             .Field(typeof(PeakHandler), "localMouths")
             .GetValue(__instance);
         
@@ -107,8 +107,8 @@ public class PeakHandlerPatches
         {
             UnlimitedLogger.GetInstance().DebugMessage(LogLevel.Info, DebugLogType.PatchingLogic, $"Processing extra player index {i}");
 
-            var character = valid[i];
-            var scout = __instance.cutsceneScoutRefs[i];
+            Character character = valid[i];
+            CustomizationRefs scout = __instance.cutsceneScoutRefs[i];
 
             if (scout == null)
             {
@@ -116,7 +116,7 @@ public class PeakHandlerPatches
                 continue;
             }
             
-            var root = scout.transform.parent.gameObject;
+            GameObject root = scout.transform.parent.gameObject;
             root.SetActive(true);
 
             character.refs.customization.SetCustomizationForRef(scout);
@@ -126,7 +126,7 @@ public class PeakHandlerPatches
 
             BadgeUnlocker.SetBadges(character, scout.sashRenderer);
 
-            var mouth = scout.GetComponent<AnimatedMouth>();
+            AnimatedMouth mouth = scout.GetComponent<AnimatedMouth>();
             mouth.audioSource = character.GetComponent<AnimatedMouth>().audioSource;
 
             if (character.IsLocal)
@@ -139,10 +139,10 @@ public class PeakHandlerPatches
         int total = valid.Count;
         if (total > 1)
         {
-            var refs = __instance.cutsceneScoutRefs;
+            CustomizationRefs[] refs = __instance.cutsceneScoutRefs;
 
-            var leftScout = refs[0].transform;
-            var rightScout = refs[3].transform;
+            Transform leftScout = refs[0].transform;
+            Transform rightScout = refs[3].transform;
 
             float leftX = leftScout.localPosition.x;
             float rightX = rightScout.localPosition.x;
@@ -153,17 +153,17 @@ public class PeakHandlerPatches
             Vector3 originalScale2 = refs[0].transform.parent.localScale;
             for (int i = 0; i < total && i < refs.Length; i++)
             {
-                var scout = refs[i];
+                CustomizationRefs scout = refs[i];
                 if (scout == null)
                     continue;
 
-                var root = scout.transform.parent;
+                Transform root = scout.transform.parent;
                 root.gameObject.SetActive(true);
 
                 float t = (float) i / (total - 1);
                 float newX = Mathf.Lerp(leftX, rightX, t);
 
-                var position = scout.transform.localPosition;
+                Vector3 position = scout.transform.localPosition;
                 position.x = newX;
                 scout.transform.localPosition = position;
                 
