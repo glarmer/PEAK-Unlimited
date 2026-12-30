@@ -46,4 +46,9 @@ public enum DebugLogType
     /// Defines logic that relates to the handling of the game's <see cref="LocalizedText"/>
     /// </summary>
     LocalisationLogic,
+    
+    /// <summary>
+    /// Defines logic that relates to the handling of the mod's configuration
+    /// </summary>
+    ConfigurationLogic,
 }
