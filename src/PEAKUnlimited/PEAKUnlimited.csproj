@@ -33,7 +33,6 @@
         <PackageReference Include="BepInEx.Core" Version="5.4.21" />
         <PackageReference Include="BepInEx.Analyzers" Version="1.*" PrivateAssets="all" />
         <PackageReference Include="BepInEx.AssemblyPublicizer.MSBuild" Version="0.4.3" PrivateAssets="all" />
-        <PackageReference Include="CsvHelper" Version="34.1.0" />
         <PackageReference Include="Hamunii.BepInEx.AutoPlugin" Version="2.0.*" PrivateAssets="all" />
     </ItemGroup>
 
@@ -54,7 +53,7 @@
     </ItemGroup>
     <ItemGroup>
       <None Remove="Localisation\Localisations.csv" />
-      <EmbeddedResource Include="Localisation\Localisations.csv" />
+      <EmbeddedResource Include="Localisation\Localisations.csv" LogicalName="Localisations.csv" />
     </ItemGroup>
 
 </Project>
