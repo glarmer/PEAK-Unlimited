@@ -43,7 +43,7 @@ public static class LocalisationLoader
         string text = LocalizedText.GetText(id, LocalizedText.CURRENT_LANGUAGE);
         if (text.IsNullOrEmpty())
         {
-            text = "N.T." + LocalizedText.GetText(id, LocalizedText.Language.English);
+            text = "Not yet localised:" + LocalizedText.GetText(id, LocalizedText.Language.English);
         }
         return text;
     }
