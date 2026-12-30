@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using System.IO;
+using WebSocketSharp;
 
 namespace PEAKUnlimited.Localisation;
 
@@ -35,5 +36,15 @@ public static class LocalisationLoader
 
             LocalizedText.mainTable.Add(id, localisations);
         }
+    }
+
+    public static string GetText(string id)
+    {
+        string text = LocalizedText.GetText(id, LocalizedText.CURRENT_LANGUAGE);
+        if (text.IsNullOrEmpty())
+        {
+            text = "N.T." + LocalizedText.GetText(id, LocalizedText.Language.English);
+        }
+        return text;
     }
 }

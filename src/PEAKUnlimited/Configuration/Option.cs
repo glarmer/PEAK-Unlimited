@@ -1,5 +1,6 @@
 using System;
 using BepInEx.Configuration;
+using PEAKUnlimited.Localisation;
 
 namespace PEAKUnlimited.Configuration;
 
@@ -23,7 +24,7 @@ public class Option
     public float MaxFloat {get; set;}
     public float FloatStep {get; set;}
 
-    public string Label => LocalizedText.GetText(LocalisationKey, LocalizedText.CURRENT_LANGUAGE);
+    public string Label => LocalisationLoader.GetText(LocalisationKey);
 
     private Option(string localisationKey, OptionType type)
     {
