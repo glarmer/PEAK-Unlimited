@@ -51,7 +51,7 @@ public class Option
         {
             BoolEntry = entry,
             IsDisabled = isDisabled ?? (() => false),
-            DisplayValue = () => entry.Value ? "ON" : "OFF"
+            DisplayValue = () => entry.Value ? LocalisationLoader.GetText(LocalisationKeys.Options.On) : LocalisationLoader.GetText(LocalisationKeys.Options.Off)
         };
     }
 

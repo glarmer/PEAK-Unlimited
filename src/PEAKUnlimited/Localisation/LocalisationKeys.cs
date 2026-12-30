@@ -23,8 +23,8 @@ public static class LocalisationKeys
         public const string FixVoiceChat = "options_fix_voice_chat";
         public const string AllScoutsInHelicopter = "options_all_scouts_helicopter";
         public const string MenuKey = "options_menu_key";
-        public const string On = "ON";
-        public const string Off = "OFF";
+        public const string On = "options_on";
+        public const string Off = "options_off";
     }
 
     public static class OnJoinSummary
