@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using System.IO;
 using WebSocketSharp;
@@ -40,11 +41,22 @@ public static class LocalisationLoader
 
     public static string GetText(string id)
     {
-        string text = LocalizedText.GetText(id, LocalizedText.CURRENT_LANGUAGE);
-        if (text.IsNullOrEmpty())
+        string text = "";
+        try
         {
-            text = "Not yet localised:" + LocalizedText.GetText(id, LocalizedText.Language.English);
+            text = LocalizedText.GetText(id, LocalizedText.CURRENT_LANGUAGE);
+            if (text.IsNullOrEmpty())
+            {
+                text = "Unfinished Localisation:" + LocalizedText.GetText(id, LocalizedText.Language.English);
+            }
+        } catch (IndexOutOfRangeException)
+        {
+            //It has occured to me that there's probably language mods that add to the PEAK language system
+            //If these mods exist, and you use or maintain one, I would be open to supporting it :)
+            text = LocalizedText.GetText(id, LocalizedText.Language.English);
+            //TODO update logger
         }
+        
         return text;
     }
 }
