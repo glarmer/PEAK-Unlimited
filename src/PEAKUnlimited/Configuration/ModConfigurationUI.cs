@@ -10,8 +10,8 @@ namespace PEAKUnlimited.Configuration;
 
 public class ModConfigurationUI : MenuWindow
 {
-    private List<Option> _options;
-    public bool _visible;
+    private List<Option> _options; 
+    public bool visible;
     private int _selectedIndex;
 
     private bool _waitingForBinding = false;
@@ -23,16 +23,16 @@ public class ModConfigurationUI : MenuWindow
     private GUIStyle _hintStyle;
     private GUIStyle _buttonStyle;
 
-    private string titleText = $"{LocalisationLoader.GetText(LocalisationKeys.ConfigMenu.Title)} | v" + Plugin.Version;
-    private string hintText = LocalisationLoader.GetText(LocalisationKeys.ConfigMenu.Hint);
+    private string _titleText = $"{LocalisationLoader.GetText(LocalisationKeys.ConfigMenu.Title)} | v" + Plugin.Version;
+    private string _hintText = LocalisationLoader.GetText(LocalisationKeys.ConfigMenu.Hint);
 
-    private int RowHeight = 32;
-    private int PanelWidth = 460;
-    private int Pad = 12;
+    private int _rowHeight = 32;
+    private int _panelWidth = 460;
+    private int _pad = 12;
 
-    private int TitleFontSize = 22;
-    private int OptionFontSize = 16;
-    private int HintFontSize = 14;
+    private int _titleFontSize = 22;
+    private int _optionFontSize = 16;
+    private int _hintFontSize = 14;
 
     private const int ButtonWidth = 30;
     private const int ButtonHeight = 30;
@@ -54,9 +54,9 @@ public class ModConfigurationUI : MenuWindow
 
     public void ToggleMenu()
     {
-        _visible = !_visible;
+        visible = !visible;
 
-        if (_visible)
+        if (visible)
         {
             Open();
 
@@ -71,7 +71,7 @@ public class ModConfigurationUI : MenuWindow
 
     private void CalculatePanelWidth()
     {
-        float maxWidth = _titleStyle.CalcSize(new GUIContent(titleText)).x;
+        float maxWidth = _titleStyle.CalcSize(new GUIContent(_titleText)).x;
 
         foreach (Option option in _options)
         {
@@ -82,7 +82,7 @@ public class ModConfigurationUI : MenuWindow
         int hintWidth = CalculateHintWidth();
         maxWidth = Mathf.Max(maxWidth, hintWidth);
 
-        PanelWidth = Mathf.Clamp((int)maxWidth + Pad * 2, 460, Screen.width - Pad * 2);
+        _panelWidth = Mathf.Clamp((int)maxWidth + _pad * 2, 460, Screen.width - _pad * 2);
     }
 
     private int CalculateHintWidth()
@@ -91,30 +91,30 @@ public class ModConfigurationUI : MenuWindow
         float maxAllowedHeight = lineHeight * 2;
 
         int testWidth = 200;
-        while (testWidth < Screen.width - Pad * 2)
+        while (testWidth < Screen.width - _pad * 2)
         {
-            float h = _hintStyle.CalcHeight(new GUIContent(hintText), testWidth);
+            float h = _hintStyle.CalcHeight(new GUIContent(_hintText), testWidth);
             if (h <= maxAllowedHeight)
                 return testWidth;
 
             testWidth += 20;
         }
 
-        return Screen.width - Pad * 2;
+        return Screen.width - _pad * 2;
     }
 
     private void Scale(int scale)
     {
-        if (scale < 0 && HintFontSize < 2)
+        if (scale < 0 && _hintFontSize < 2)
         {
             return;
         }
 
-        TitleFontSize += scale * 2;
-        OptionFontSize += scale * 2;
-        HintFontSize += scale * 2;
+        _titleFontSize += scale * 2;
+        _optionFontSize += scale * 2;
+        _hintFontSize += scale * 2;
 
-        RowHeight = OptionFontSize + 16;
+        _rowHeight = _optionFontSize + 16;
 
         CalculatePanelWidth();
     }
@@ -124,7 +124,7 @@ public class ModConfigurationUI : MenuWindow
         _options = options ?? new List<Option>();
         _selectedIndex = 0;
 
-        hintText = $"{Plugin.ConfigurationHandler.ConfigMenuKey.Value.Split("/")[^1].ToUpper()}: {LocalisationLoader.GetText(LocalisationKeys.ConfigMenu.Hint)}";
+        _hintText = $"{Plugin.ConfigurationHandler.ConfigMenuKey.Value.Split("/")[^1].ToUpper()}: {LocalisationLoader.GetText(LocalisationKeys.ConfigMenu.Hint)}";
     }
 
     private void EnsureStyles()
@@ -138,7 +138,7 @@ public class ModConfigurationUI : MenuWindow
 
         _titleStyle = new GUIStyle(GUI.skin.label)
         {
-            fontSize = TitleFontSize,
+            fontSize = _titleFontSize,
             alignment = TextAnchor.MiddleLeft,
             fontStyle = FontStyle.Bold
         };
@@ -146,25 +146,25 @@ public class ModConfigurationUI : MenuWindow
         _rowStyle = new GUIStyle(GUI.skin.label)
         {
             alignment = TextAnchor.MiddleLeft,
-            fontSize = OptionFontSize,
+            fontSize = _optionFontSize,
             padding = new RectOffset(10, 10, 4, 4)
         };
 
         _hintStyle = new GUIStyle(GUI.skin.label)
         {
-            fontSize = HintFontSize,
+            fontSize = _hintFontSize,
             alignment = TextAnchor.MiddleLeft,
             wordWrap = true
         };
 
         _buttonStyle = new GUIStyle(GUI.skin.button)
         {
-            fontSize = OptionFontSize,
+            fontSize = _optionFontSize,
             alignment = TextAnchor.MiddleCenter
         };
     }
 
-    private void Update()
+    public override void Update()
     {
         if (_waitingForBinding && Keyboard.current.anyKey.wasPressedThisFrame)
         {
@@ -178,7 +178,7 @@ public class ModConfigurationUI : MenuWindow
                     UnlimitedLogger.GetInstance().DebugMessage(LogLevel.Info, DebugLogType.ConfigurationLogic, $"Rebound {_bindingTarget.Label} to {controlPath}");
 
                     _waitingForBinding = false;
-                    hintText = $"{_bindingTarget.DisplayValue()}: {LocalisationLoader.GetText(LocalisationKeys.ConfigMenu.Hint)}";
+                    _hintText = $"{_bindingTarget.DisplayValue()}: {LocalisationLoader.GetText(LocalisationKeys.ConfigMenu.Hint)}";
                     _bindingTarget = null;
 
                     break;
@@ -188,7 +188,7 @@ public class ModConfigurationUI : MenuWindow
             return;
         }
 
-        if (!_visible || _options == null || _options.Count == 0) return;
+        if (!visible || _options == null || _options.Count == 0) return;
 
         if (Input.GetKeyDown(KeyCode.Tab))
         {
@@ -297,7 +297,7 @@ public class ModConfigurationUI : MenuWindow
 
     private void OnGUI()
     {
-        if (!_visible) return;
+        if (!visible) return;
 
         EnsureStyles();
 
@@ -306,44 +306,44 @@ public class ModConfigurationUI : MenuWindow
 
         CalculatePanelWidth();
 
-        float titleHeight = _titleStyle.CalcHeight(new GUIContent(titleText), PanelWidth - Pad * 2);
-        float rowsHeight = _options.Count * (RowHeight + 4);
-        float hintHeight = _hintStyle.CalcHeight(new GUIContent(hintText), PanelWidth - Pad * 2);
+        float titleHeight = _titleStyle.CalcHeight(new GUIContent(_titleText), _panelWidth - _pad * 2);
+        float rowsHeight = _options.Count * (_rowHeight + 4);
+        float hintHeight = _hintStyle.CalcHeight(new GUIContent(_hintText), _panelWidth - _pad * 2);
 
-        int panelHeight = Pad
+        int panelHeight = _pad
                           + (int)titleHeight
                           + 8
                           + (int)rowsHeight
-                          + Pad
+                          + _pad
                           + (int)hintHeight
                           + ButtonHeight
                           + ButtonHintSpacing
-                          + Pad;
+                          + _pad;
 
-        Rect panelRect = new Rect(20, 20, PanelWidth, panelHeight);
+        Rect panelRect = new Rect(20, 20, _panelWidth, panelHeight);
 
         GUI.color = new Color(0f, 0f, 0f, 0.75f);
         GUI.DrawTexture(panelRect, _whiteTex);
         GUI.color = Color.white;
 
         Rect titleRect = new Rect(
-            panelRect.x + Pad,
-            panelRect.y + Pad,
-            panelRect.width - Pad * 2,
+            panelRect.x + _pad,
+            panelRect.y + _pad,
+            panelRect.width - _pad * 2,
             titleHeight
         );
 
-        GUI.Label(titleRect, titleText, _titleStyle);
+        GUI.Label(titleRect, _titleText, _titleStyle);
 
         float y = titleRect.yMax + 8;
 
         for (int i = 0; i < _options.Count; i++)
         {
             Rect rowRect = new Rect(
-                panelRect.x + Pad,
+                panelRect.x + _pad,
                 y,
-                panelRect.width - Pad * 2,
-                RowHeight
+                panelRect.width - _pad * 2,
+                _rowHeight
             );
 
             Option option = _options[i];
@@ -372,22 +372,22 @@ public class ModConfigurationUI : MenuWindow
 
             GUI.enabled = true;
 
-            y += RowHeight + 4;
+            y += _rowHeight + 4;
         }
 
         Rect hintRect = new Rect(
-            panelRect.x + Pad,
-            y + Pad,
-            panelRect.width - Pad * 2,
+            panelRect.x + _pad,
+            y + _pad,
+            panelRect.width - _pad * 2,
             hintHeight
         );
 
-        GUI.Label(hintRect, hintText, _hintStyle);
+        GUI.Label(hintRect, _hintText, _hintStyle);
 
         float buttonY = hintRect.yMax + ButtonHintSpacing;
 
         if (GUI.Button(
-                new Rect(panelRect.xMax - ButtonWidth * 2 - Pad, buttonY, ButtonWidth, ButtonHeight),
+                new Rect(panelRect.xMax - ButtonWidth * 2 - _pad, buttonY, ButtonWidth, ButtonHeight),
                 "+",
                 _buttonStyle
             ))
@@ -396,7 +396,7 @@ public class ModConfigurationUI : MenuWindow
         }
 
         if (GUI.Button(
-                new Rect(panelRect.xMax - ButtonWidth - Pad, buttonY, ButtonWidth, ButtonHeight),
+                new Rect(panelRect.xMax - ButtonWidth - _pad, buttonY, ButtonWidth, ButtonHeight),
                 "-",
                 _buttonStyle
             ))
@@ -426,7 +426,7 @@ public class ModConfigurationUI : MenuWindow
         GUI.color = Color.white;
     }
 
-    private void OnDestroy()
+    private new void OnDestroy()
     {
         if (_whiteTex != null)
         {

@@ -32,7 +32,7 @@ public class Option
         Type = type;
     }
     
-    public static Option Float(string localisationKey, ConfigEntry<float> entry, float min, float max, float step = 0.05f, Func<bool>? isDisabled = null)
+    public static Option Float(string localisationKey, ConfigEntry<float> entry, float min, float max, float step = 0.05f, Func<bool> isDisabled = null)
     {
         return new Option(localisationKey, OptionType.Float)
         {
@@ -45,7 +45,7 @@ public class Option
         };
     }
 
-    public static Option Bool(string localisationKey, ConfigEntry<bool> entry, Func<bool>? isDisabled = null)
+    public static Option Bool(string localisationKey, ConfigEntry<bool> entry, Func<bool> isDisabled = null)
     {
         return new Option(localisationKey, OptionType.Bool)
         {
@@ -55,7 +55,7 @@ public class Option
         };
     }
 
-    public static Option InputAction(string localisationKey, ConfigEntry<string> entry, Func<bool>? isDisabled = null)
+    public static Option InputAction(string localisationKey, ConfigEntry<string> entry, Func<bool> isDisabled = null)
     {
         return new Option(localisationKey, OptionType.InputAction)
         {
@@ -69,7 +69,7 @@ public class Option
         };
     }
 
-    public static Option Int(string localisationKey, ConfigEntry<int> entry, int min, int max, int step = 1, Func<bool>? isDisabled = null)
+    public static Option Int(string localisationKey, ConfigEntry<int> entry, int min, int max, int step = 1, Func<bool> isDisabled = null)
     {
         return new Option(localisationKey, OptionType.Int)
         {

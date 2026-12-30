@@ -12,7 +12,7 @@ namespace PEAKUnlimited.LobbyMenu;
 public class FriendLobbyMenu : MonoBehaviour
 {
     private Dictionary<CSteamID, SteamFriend> _friends = new Dictionary<CSteamID, SteamFriend>();
-    private GameObject _originalUI;
+    //private GameObject _originalUI;
     private GameObject _panel;
     private GameObject _panelDrop;
     private GameObject _text;
