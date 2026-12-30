@@ -1,7 +1,8 @@
 using System;
 using System.Collections.Generic;
 using System.IO;
-using WebSocketSharp;
+using BepInEx.Logging;
+using PEAKUnlimited.Util.Debugging;
 
 namespace PEAKUnlimited.Localisation;
 
@@ -9,8 +10,10 @@ public static class LocalisationLoader
 {
     public static void LoadLocalisations()
     {
+        UnlimitedLogger.GetInstance().DebugMessage(LogLevel.Info,DebugLogType.LocalisationLogic,"LocalisationLoader starting...");
         using Stream stream = typeof(LocalisationLoader).Assembly.GetManifestResourceStream("Localisations.csv");
         using var reader = new StreamReader(stream);
+        UnlimitedLogger.GetInstance().DebugMessage(LogLevel.Info,DebugLogType.LocalisationLogic,"CSV found and opened, proceeding to read localisations");
         while (reader.ReadLine() is string line)
         {
             string[] entry = CSVReader.SplitCsvLine(line);
@@ -37,6 +40,7 @@ public static class LocalisationLoader
 
             LocalizedText.mainTable.Add(id, localisations);
         }
+        UnlimitedLogger.GetInstance().DebugMessage(LogLevel.Info,DebugLogType.LocalisationLogic,"LocalisationLoader finished! :)");
     }
 
     public static string GetText(string id)
@@ -45,16 +49,17 @@ public static class LocalisationLoader
         try
         {
             text = LocalizedText.GetText(id, LocalizedText.CURRENT_LANGUAGE);
-            if (text.IsNullOrEmpty())
+            if (string.IsNullOrEmpty(text))
             {
-                text = "Unfinished Localisation:" + LocalizedText.GetText(id, LocalizedText.Language.English);
+                UnlimitedLogger.GetInstance().DebugMessage(LogLevel.Warning,DebugLogType.LocalisationLogic,$"String ID: {id} for language {nameof(LocalizedText.CURRENT_LANGUAGE)} is missing from the Localisations.csv (translation missing). Please reach out on GitHub if you would be interested in helping translate this!");
+                text = "Translation Missing:" + LocalizedText.GetText(id, LocalizedText.Language.English);
             }
         } catch (IndexOutOfRangeException)
         {
             //It has occured to me that there's probably language mods that add to the PEAK language system
             //If these mods exist, and you use or maintain one, I would be open to supporting it :)
+            UnlimitedLogger.GetInstance().DebugMessage(LogLevel.Error,DebugLogType.LocalisationLogic,"Modded or new language detected: falling back to English. Feel free to reach out on GitHub to get support added for this language!");
             text = LocalizedText.GetText(id, LocalizedText.Language.English);
-            //TODO update logger
         }
         
         return text;
