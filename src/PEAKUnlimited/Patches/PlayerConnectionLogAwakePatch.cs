@@ -1,4 +1,5 @@
 using HarmonyLib;
+using PEAKUnlimited.Localisation;
 using Photon.Pun;
 using UnityEngine;
 using UnityEngine.SceneManagement;
@@ -16,62 +17,62 @@ public class PlayerConnectionLogAwakePatch
         if (!isHost) return;
         if (GameObject.Find("AirportGateKiosk") == null) return;
         
-        __instance.AddMessage($"{__instance.GetColorTag(__instance.joinedColor)} Lobby started with: </color>{__instance.GetColorTag(__instance.userColor)} PEAK Unlimited </color>");
+        __instance.AddMessage($"{__instance.GetColorTag(__instance.joinedColor)} {LocalisationLoader.GetText(LocalisationKeys.OnJoinSummary.StartedWith)}: </color>{__instance.GetColorTag(__instance.userColor)} {LocalisationLoader.GetText(LocalisationKeys.OnJoinSummary.PluginTitle)} </color>");
 
         if (Plugin.ConfigurationHandler.IsLobbyDetailsEnabled)
         {
             __instance.AddMessage(
-                $"{__instance.GetColorTag(__instance.joinedColor)} Max players: </color>{__instance.GetColorTag(__instance.userColor)} {ConfigurationHandler.ConfigMaxPlayers.Value} </color>");
+                $"{__instance.GetColorTag(__instance.joinedColor)} {LocalisationLoader.GetText(LocalisationKeys.Options.MaxPlayers)}: </color>{__instance.GetColorTag(__instance.userColor)} {ConfigurationHandler.ConfigMaxPlayers.Value} </color>");
 
-            string isEnabled = "Enabled";
+            string isEnabled = LocalisationLoader.GetText(LocalisationKeys.OnJoinSummary.Enabled);
             if (!Plugin.ConfigurationHandler.IsExtraMarshmallowsEnabled)
             {
-                isEnabled = "Disabled";
+                isEnabled = LocalisationLoader.GetText(LocalisationKeys.OnJoinSummary.Disabled);
             }
 
             __instance.AddMessage(
-                $"{__instance.GetColorTag(__instance.joinedColor)} Extra marshmallows: </color>{__instance.GetColorTag(__instance.userColor)} {isEnabled} </color>");
+                $"{__instance.GetColorTag(__instance.joinedColor)} {LocalisationLoader.GetText(LocalisationKeys.Options.ExtraCampfireFood)}: </color>{__instance.GetColorTag(__instance.userColor)} {isEnabled} </color>");
 
-            isEnabled = "Enabled";
+            isEnabled = LocalisationLoader.GetText(LocalisationKeys.OnJoinSummary.Enabled);
             if (!Plugin.ConfigurationHandler.IsExtraBackpacksEnabled)
             {
-                isEnabled = "Disabled";
+                isEnabled = LocalisationLoader.GetText(LocalisationKeys.OnJoinSummary.Disabled);
             }
 
             __instance.AddMessage(
-                $"{__instance.GetColorTag(__instance.joinedColor)} Extra backpacks: </color>{__instance.GetColorTag(__instance.userColor)} {isEnabled} </color>");
+                $"{__instance.GetColorTag(__instance.joinedColor)} {LocalisationLoader.GetText(LocalisationKeys.Options.ExtraBackpacks)}: </color>{__instance.GetColorTag(__instance.userColor)} {isEnabled} </color>");
 
-            isEnabled = "Enabled";
+            isEnabled = LocalisationLoader.GetText(LocalisationKeys.OnJoinSummary.Enabled);
             if (!Plugin.ConfigurationHandler.IsLateMarshmallowsEnabled)
             {
-                isEnabled = "Disabled";
+                isEnabled = LocalisationLoader.GetText(LocalisationKeys.OnJoinSummary.Disabled);
             }
 
             __instance.AddMessage(
-                $"{__instance.GetColorTag(__instance.joinedColor)} Late join marshmallows: </color>{__instance.GetColorTag(__instance.userColor)} {isEnabled} </color>");
+                $"{__instance.GetColorTag(__instance.joinedColor)} {LocalisationLoader.GetText(LocalisationKeys.Options.LateJoinCampfireFood)}: </color>{__instance.GetColorTag(__instance.userColor)} {isEnabled} </color>");
 
             
-            isEnabled = "Enabled";
+            isEnabled = LocalisationLoader.GetText(LocalisationKeys.OnJoinSummary.Enabled);
             if (!Plugin.ConfigurationHandler.LockKiosk)
             {
-                isEnabled = "Disabled";
+                isEnabled = LocalisationLoader.GetText(LocalisationKeys.OnJoinSummary.Disabled);
             }
 
             __instance.AddMessage(
-                $"{__instance.GetColorTag(__instance.joinedColor)} Host only kiosk: </color>{__instance.GetColorTag(__instance.userColor)} {isEnabled} </color>");
+                $"{__instance.GetColorTag(__instance.joinedColor)} {LocalisationLoader.GetText(LocalisationKeys.Options.HostLockKiosk)}: </color>{__instance.GetColorTag(__instance.userColor)} {isEnabled} </color>");
             if (Plugin.ConfigurationHandler.CheatMarshmallows > 0)
             {
                 __instance.AddMessage(
-                    $"{__instance.GetColorTag(__instance.joinedColor)} Cheat marshmallows: </color>{__instance.GetColorTag(__instance.userColor)} {Plugin.ConfigurationHandler.CheatMarshmallows} </color>");
+                    $"{__instance.GetColorTag(__instance.joinedColor)} {LocalisationLoader.GetText(LocalisationKeys.Options.CheatCampfireFood)}: </color>{__instance.GetColorTag(__instance.userColor)} {Plugin.ConfigurationHandler.CheatMarshmallows} </color>");
             }
             if (Plugin.ConfigurationHandler.CheatBackpacks > 0)
             {
                 __instance.AddMessage(
-                    $"{__instance.GetColorTag(__instance.joinedColor)} Cheat backpacks: </color>{__instance.GetColorTag(__instance.userColor)} {Plugin.ConfigurationHandler.CheatBackpacks} </color>");
+                    $"{__instance.GetColorTag(__instance.joinedColor)} {LocalisationLoader.GetText(LocalisationKeys.Options.CheatBackpacks)}: </color>{__instance.GetColorTag(__instance.userColor)} {Plugin.ConfigurationHandler.CheatBackpacks} </color>");
             }
         }
         
-        __instance.AddMessage($"{__instance.GetColorTag(__instance.joinedColor)} Configure PEAK Unlimited with: </color>{__instance.GetColorTag(__instance.userColor)} F2 </color>");
+        __instance.AddMessage($"{__instance.GetColorTag(__instance.joinedColor)} {LocalisationLoader.GetText(LocalisationKeys.OnJoinSummary.ConfigureWith)}: </color>{__instance.GetColorTag(__instance.userColor)} F2 </color>");
 
     }
 }
