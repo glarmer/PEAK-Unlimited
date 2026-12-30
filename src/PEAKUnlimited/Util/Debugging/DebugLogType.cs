@@ -40,5 +40,10 @@ public enum DebugLogType
     /// <summary>
     /// Defines logic that relates to the handling of the game's <see cref="AudioLevelSlider"/>
     /// </summary>
-    AudioSliderLogic
+    AudioSliderLogic,
+    
+    /// <summary>
+    /// Defines logic that relates to the handling of the game's <see cref="LocalizedText"/>
+    /// </summary>
+    LocalisationLogic,
 }
