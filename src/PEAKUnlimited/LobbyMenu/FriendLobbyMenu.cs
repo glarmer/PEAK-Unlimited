@@ -1,6 +1,8 @@
 using System;
 using System.Collections.Generic;
+using BepInEx.Logging;
 using Peak.Network;
+using PEAKUnlimited.Util.Debugging;
 using Steamworks;
 using TMPro;
 using UnityEngine;
@@ -110,7 +112,7 @@ public class FriendLobbyMenu : MonoBehaviour
                 textMeshPro.SetText(steamString);
                 textMeshPro.rectTransform.localPosition.Set(textMeshPro.rectTransform.localPosition.x,
                     textMeshPro.rectTransform.localPosition.y - i * 100, textMeshPro.rectTransform.localPosition.z);
-                Plugin.Logger.LogInfo($"Initialising, {lobbyId.m_SteamID} , {lobbyId.IsValid()}");
+                UnlimitedLogger.GetInstance().DebugMessage(LogLevel.Info, DebugLogType.SteamLobbyLogic, $"Initialising, {lobbyId.m_SteamID} , {lobbyId.IsValid()}");
 
                 if (!lobbyId.IsLobby())
                 {

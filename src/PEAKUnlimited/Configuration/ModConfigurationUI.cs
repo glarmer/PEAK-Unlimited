@@ -1,5 +1,7 @@
 using System.Collections.Generic;
+using BepInEx.Logging;
 using PEAKUnlimited.Localisation;
+using PEAKUnlimited.Util.Debugging;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -172,7 +174,7 @@ public class ModConfigurationUI : MenuWindow
                     string controlPath = key.path;
                     _bindingTarget.StringEntry.Value = controlPath;
 
-                    Plugin.Logger.LogInfo($"Rebound {_bindingTarget.Label} to {controlPath}");
+                    UnlimitedLogger.GetInstance().DebugMessage(LogLevel.Info, DebugLogType.ConfigurationLogic, $"Rebound {_bindingTarget.Label} to {controlPath}");
 
                     _waitingForBinding = false;
                     hintText = $"{_bindingTarget.DisplayValue()}: {LocalisationLoader.GetText(LocalisationKeys.ConfigMenu.Hint)}";

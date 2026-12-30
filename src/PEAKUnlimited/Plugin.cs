@@ -38,7 +38,7 @@ public partial class Plugin : BaseUnityPlugin
     private void Awake()
     {
         Logger = base.Logger;
-        Logger.LogInfo($"Plugin {Id} is loaded!");
+        UnlimitedLogger.GetInstance().DebugMessage(LogLevel.Info, DebugLogType.PluginGeneralLogic, $"Plugin {Id} is loaded!");
         ConfigurationHandler = new ConfigurationHandler(Config);
         
         UnlimitedLogger.GetInstance().DebugMessage(LogLevel.Info, DebugLogType.NetworkingLogic,$"Pre-max-players change: {NetworkingUtilities.MAX_PLAYERS}! Applying patch...");
@@ -126,7 +126,7 @@ public partial class Plugin : BaseUnityPlugin
         });
         
         #if DEBUG
-        Logger.LogInfo("Debug patches!");
+        UnlimitedLogger.GetInstance().DebugMessage(LogLevel.Info, DebugLogType.PatchingLogic, "Debug patches!");
         _harmony.PatchAll(typeof(SteamLobbyAPIPlayerIsInLobbyPatch));
         #endif
     }
@@ -148,7 +148,7 @@ public partial class Plugin : BaseUnityPlugin
                 GameObject original = GameObject.Find("NextLevelUI");
                 if (original == null)
                 {
-                    Logger.LogError($"Invite UI couldn't be made, original UI is not found");
+                    UnlimitedLogger.GetInstance().DebugMessage(LogLevel.Error,DebugLogType.SteamLobbyLogic, $"Invite UI couldn't be made, original UI is not found");
                     return;
                 }
                 GameObject unlimitedLobbyUI = Instantiate(original, original.transform.parent);
@@ -162,6 +162,6 @@ public partial class Plugin : BaseUnityPlugin
     {
         _harmony.UnpatchSelf();
         Destroy(_modUIGameObject);
-        Logger.LogInfo($"Plugin {Name} unloaded!");
+        UnlimitedLogger.GetInstance().DebugMessage(LogLevel.Info, DebugLogType.PluginGeneralLogic, $"Plugin {Name} unloaded!");
     }
 }

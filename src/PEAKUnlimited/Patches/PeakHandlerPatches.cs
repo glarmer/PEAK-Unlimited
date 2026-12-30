@@ -1,6 +1,8 @@
 using System.Collections.Generic;
 using System.Linq;
+using BepInEx.Logging;
 using HarmonyLib;
+using PEAKUnlimited.Util.Debugging;
 using UnityEngine;
 
 namespace PEAKUnlimited.Patches;
@@ -13,20 +15,19 @@ public class PeakHandlerPatches
     static void EndCutscenePrefix(PeakHandler __instance)
     {
         if (!Plugin.ConfigurationHandler.AllScoutsHelicopter) return;
-        
-        Plugin.Logger.LogInfo("[PeakHandler] EndCutscene Prefix called");
+        UnlimitedLogger.GetInstance().DebugMessage(LogLevel.Info, DebugLogType.PatchingLogic, "EndCutscene Prefix called");
 
         int maxPlayers = Plugin.ConfigurationHandler.MaxPlayers;
 
         if (__instance.cutsceneScoutRefs == null || __instance.cutsceneScoutRefs.Length == 0)
         {
-            Plugin.Logger.LogInfo("[PeakHandler] cutsceneScoutRefs is null or empty");
+            UnlimitedLogger.GetInstance().DebugMessage(LogLevel.Info, DebugLogType.PatchingLogic, "cutsceneScoutRefs is null or empty");
             return;
         }
 
         if (__instance.cutsceneScoutRefs.Length >= maxPlayers)
         {
-            Plugin.Logger.LogInfo("[PeakHandler] Arrays are already large enough");
+            UnlimitedLogger.GetInstance().DebugMessage(LogLevel.Info, DebugLogType.PatchingLogic, "Arrays are already large enough");
             return;
         }
 
@@ -47,7 +48,7 @@ public class PeakHandlerPatches
         
         for (int i = oldRefs.Length; i < maxPlayers; i++)
         {
-            Plugin.Logger.LogInfo($"[PeakHandler] Creating a clone: P ({i + 1})");
+            UnlimitedLogger.GetInstance().DebugMessage(LogLevel.Info, DebugLogType.PatchingLogic, $"Creating a clone: P ({i + 1})");
 
             var cloneRoot = Object.Instantiate(templateRoot, parent);
             cloneRoot.name = $"P ({i + 1})";
@@ -66,7 +67,7 @@ public class PeakHandlerPatches
         __instance.cutsceneScoutRefs = newRefs;
         __instance.cutsceneScoutAnims = newAnims;
 
-        Plugin.Logger.LogInfo("[PeakHandler] Finished expanding arrays");
+        UnlimitedLogger.GetInstance().DebugMessage(LogLevel.Info, DebugLogType.PatchingLogic, "Finished expanding arrays");
     }
     
     [HarmonyPatch(nameof(PeakHandler.SetCosmetics))]
@@ -75,26 +76,26 @@ public class PeakHandlerPatches
     {
         if (!Plugin.ConfigurationHandler.AllScoutsHelicopter) return;
         
-        Plugin.Logger.LogInfo("[PeakHandler] SetCosmetics Postfix called");
+        UnlimitedLogger.GetInstance().DebugMessage(LogLevel.Info, DebugLogType.PatchingLogic, "SetCosmetics Postfix called");
 
         if (characters == null)
         {
-            Plugin.Logger.LogInfo("[PeakHandler] characters list is null");
+            UnlimitedLogger.GetInstance().DebugMessage(LogLevel.Info, DebugLogType.PatchingLogic, "characters list is null");
             return;
         }
 
-        Plugin.Logger.LogInfo($"[PeakHandler] Total characters passed in: {characters.Count}");
+        UnlimitedLogger.GetInstance().DebugMessage(LogLevel.Info, DebugLogType.PatchingLogic, $"Total characters passed in: {characters.Count}");
 
         var valid = characters
             .Where(c => c.refs.stats.won)
             .OrderBy(c => c.photonView.ViewID)
             .ToList();
 
-        Plugin.Logger.LogInfo($"[PeakHandler] Valid (won) characters: {valid.Count}");
+        UnlimitedLogger.GetInstance().DebugMessage(LogLevel.Info, DebugLogType.PatchingLogic, $"Valid (won) characters: {valid.Count}");
 
         if (valid.Count <= 4)
         {
-            Plugin.Logger.LogInfo("[PeakHandler] <= 4 players, nothing to extend");
+            UnlimitedLogger.GetInstance().DebugMessage(LogLevel.Info, DebugLogType.PatchingLogic, "<= 4 players, nothing to extend");
             return;
         }
 
@@ -104,14 +105,14 @@ public class PeakHandlerPatches
         
         for (int i = 4; i < valid.Count && i < __instance.cutsceneScoutRefs.Length; i++)
         {
-            Plugin.Logger.LogInfo($"[PeakHandler] Processing extra player index {i}");
+            UnlimitedLogger.GetInstance().DebugMessage(LogLevel.Info, DebugLogType.PatchingLogic, $"Processing extra player index {i}");
 
             var character = valid[i];
             var scout = __instance.cutsceneScoutRefs[i];
 
             if (scout == null)
             {
-                Plugin.Logger.LogInfo($"[PeakHandler] scout at index {i} is null");
+                UnlimitedLogger.GetInstance().DebugMessage(LogLevel.Info, DebugLogType.PatchingLogic, $"scout at index {i} is null");
                 continue;
             }
             
@@ -130,7 +131,7 @@ public class PeakHandlerPatches
 
             if (character.IsLocal)
             {
-                Plugin.Logger.LogInfo($"[PeakHandler] Adding local mouth for player {i}");
+                UnlimitedLogger.GetInstance().DebugMessage(LogLevel.Info, DebugLogType.PatchingLogic, $"Adding local mouth for player {i}");
                 localMouths.Add(mouth);
             }
         }
@@ -146,7 +147,7 @@ public class PeakHandlerPatches
             float leftX = leftScout.localPosition.x;
             float rightX = rightScout.localPosition.x;
 
-            Plugin.Logger.LogInfo($"[PeakHandler] Repositioning & scaling {total} players");
+            UnlimitedLogger.GetInstance().DebugMessage(LogLevel.Info, DebugLogType.PatchingLogic, $"Repositioning & scaling {total} players");
 
             Vector3 originalScale = refs[0].transform.localScale;
             Vector3 originalScale2 = refs[0].transform.parent.localScale;

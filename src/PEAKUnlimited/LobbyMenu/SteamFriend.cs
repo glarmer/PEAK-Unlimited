@@ -1,3 +1,5 @@
+using BepInEx.Logging;
+using PEAKUnlimited.Util.Debugging;
 using Steamworks;
 
 namespace PEAKUnlimited.LobbyMenu;
@@ -37,30 +39,30 @@ public class SteamFriend
         GameInfo = gameInfo;
         if (_isInGame && gameInfo.m_gameID.IsValid())
         {
-            Plugin.Logger.LogInfo($"{DisplayName} is playing a game");
+            UnlimitedLogger.GetInstance().DebugMessage(LogLevel.Info, DebugLogType.SteamLobbyLogic, $"{DisplayName} is playing a game");
             if (gameInfo.m_gameID.AppID() == SteamUtils.GetAppID())
             {
-                Plugin.Logger.LogInfo($"{DisplayName} is playing PEAK");
+                UnlimitedLogger.GetInstance().DebugMessage(LogLevel.Info, DebugLogType.SteamLobbyLogic, $"{DisplayName} is playing PEAK");
                 if (gameInfo.m_steamIDLobby.IsValid())
                 {
-                    Plugin.Logger.LogInfo($"{DisplayName} is playing PEAK and in a lobby");
+                    UnlimitedLogger.GetInstance().DebugMessage(LogLevel.Info, DebugLogType.SteamLobbyLogic, $"{DisplayName} is playing PEAK and in a lobby");
                     GameStatus = $"{DisplayName} is in a lobby with x/y players!";
                     
                 }
                 else
                 {
-                    Plugin.Logger.LogInfo($"{DisplayName} is playing PEAK but not in a lobby");
+                    UnlimitedLogger.GetInstance().DebugMessage(LogLevel.Info, DebugLogType.SteamLobbyLogic, $"{DisplayName} is playing PEAK but not in a lobby");
                     GameStatus = $"{DisplayName} is in the Main Menu!";
                 }
             }
             else
             {
-                Plugin.Logger.LogInfo($"{DisplayName} is not playing PEAK");
+                UnlimitedLogger.GetInstance().DebugMessage(LogLevel.Info, DebugLogType.SteamLobbyLogic, $"{DisplayName} is not playing PEAK");
             }
         }
         else
         {
-            Plugin.Logger.LogInfo($"{DisplayName} is not playing anything");
+            UnlimitedLogger.GetInstance().DebugMessage(LogLevel.Info, DebugLogType.SteamLobbyLogic, $"{DisplayName} is not playing anything");
         }
     }
 }

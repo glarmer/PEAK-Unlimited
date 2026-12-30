@@ -51,4 +51,14 @@ public enum DebugLogType
     /// Defines logic that relates to the handling of the mod's configuration
     /// </summary>
     ConfigurationLogic,
+    
+    /// <summary>
+    /// Defines logic of the Steam friend lobby browsing system
+    /// </summary>
+    SteamLobbyLogic,
+    
+    /// <summary>
+    /// Defines logic regarding general plugin events, e.g. "Plugin is loaded!". Should not be overused.
+    /// </summary>
+    PluginGeneralLogic,
 }
