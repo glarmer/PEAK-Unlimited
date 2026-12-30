@@ -1,4 +1,3 @@
-using System;
 using System.Collections.Generic;
 using BepInEx;
 using BepInEx.Logging;
@@ -11,13 +10,8 @@ using PEAKUnlimited.Patches;
 using PEAKUnlimited.Patches.Voice;
 using PEAKUnlimited.Util.Debugging;
 using Photon.Pun;
-using Photon.Realtime;
 using Steamworks;
-using TMPro;
-using Unity.VectorGraphics;
 using UnityEngine;
-using UnityEngine.InputSystem;
-using UnityEngine.UI;
 
 namespace PEAKUnlimited;
 
@@ -38,7 +32,6 @@ public partial class Plugin : BaseUnityPlugin
     private void Awake()
     {
         Logger = base.Logger;
-        UnlimitedLogger.GetInstance().DebugMessage(LogLevel.Info, DebugLogType.PluginGeneralLogic, $"Plugin {Id} is loaded!");
         ConfigurationHandler = new ConfigurationHandler(Config);
         
         UnlimitedLogger.GetInstance().DebugMessage(LogLevel.Info, DebugLogType.NetworkingLogic,$"Pre-max-players change: {NetworkingUtilities.MAX_PLAYERS}! Applying patch...");

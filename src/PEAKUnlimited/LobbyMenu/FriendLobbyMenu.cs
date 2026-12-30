@@ -1,4 +1,3 @@
-using System;
 using System.Collections.Generic;
 using BepInEx.Logging;
 using Peak.Network;

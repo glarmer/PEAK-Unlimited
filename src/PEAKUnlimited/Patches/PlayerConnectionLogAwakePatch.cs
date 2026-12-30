@@ -1,8 +1,6 @@
 using HarmonyLib;
 using PEAKUnlimited.Localisation;
-using Photon.Pun;
 using UnityEngine;
-using UnityEngine.SceneManagement;
 
 namespace PEAKUnlimited.Patches;
 
