@@ -1,7 +1,6 @@
 using System;
 using System.Collections.Generic;
 using BepInEx.Logging;
-using UnityEngine;
 
 namespace PEAKUnlimited.Util.Debugging;
 
@@ -11,8 +10,8 @@ namespace PEAKUnlimited.Util.Debugging;
 /// </summary>
 public class UnlimitedLogger
 {
-    static UnlimitedLogger _instance;
-    HashSet<DebugLogType> logTypeMap = new();
+    private static UnlimitedLogger _instance;
+    HashSet<DebugLogType> _logTypeMap = new HashSet<DebugLogType>();
 
     public static UnlimitedLogger GetInstance()
     {
@@ -28,23 +27,22 @@ public class UnlimitedLogger
     /// 
     /// Developer note: Is private to ensure singleton pattern is respected. 
     /// </summary>
-    UnlimitedLogger()
+    private UnlimitedLogger()
     {
         string logTypesString = Plugin.ConfigurationHandler.VisibleLogTypes;
-        string[] logTypesNames = logTypesString.Split(new[] { ", " }, StringSplitOptions.None);
+        string[] logTypesNames = logTypesString.Split([", "], StringSplitOptions.None);
         
-        foreach (var logTypeName in logTypesNames)
+        foreach (string logTypeName in logTypesNames)
         {
             if (Enum.TryParse<DebugLogType>(logTypeName, ignoreCase: true, out var logType))
             {
-                logTypeMap.Add(logType);
+                _logTypeMap.Add(logType);
             }
             else
             {
                 Plugin.Logger.LogInfo($"Invalid enum name found while setting up Logger: '{logTypeName}'. Check your configuration file!");
             }
         }
-        
     }
 
     /// <summary>
@@ -56,7 +54,7 @@ public class UnlimitedLogger
     /// <param name="message">The contents of the message</param>
     public void DebugMessage(LogLevel logLevel ,DebugLogType logType ,string message)
     {
-        if (!logTypeMap.Contains(logType)) return;
+        if (!_logTypeMap.Contains(logType)) return;
         Plugin.Logger.Log(logLevel, $"[{logType.ToString()}]: {message}");
     }
 }
