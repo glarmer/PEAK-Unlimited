@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Threading.Tasks;
 using BepInEx.Logging;
 
 namespace PEAKUnlimited.Util.Debugging;
@@ -23,26 +24,44 @@ public class UnlimitedLogger
     }
 
     /// <summary>
-    /// Constructor that determines which <see cref="DebugLogType"/> messages should be logged, based on config values.
+    /// Constructor that sets the initial log types and then calls the async <see cref="SetLoggerTypes"/> method.
     /// 
     /// Developer note: Is private to ensure singleton pattern is respected. 
     /// </summary>
     private UnlimitedLogger()
     {
-        string logTypesString = Plugin.ConfigurationHandler.VisibleLogTypes;
-        string[] logTypesNames = logTypesString.Split([", "], StringSplitOptions.None);
-        
-        foreach (string logTypeName in logTypesNames)
+        _logTypeMap.Add(DebugLogType.PluginGeneralLogic);
+        _logTypeMap.Add(DebugLogType.ConfigurationLogic);
+
+        _ = SetLoggerTypes();
+    }
+
+    /// <summary>
+    /// Wait for the ConfigurationHandler to exist and then read which <see cref="DebugLogType"/> messages should be
+    /// logged based on configuration values.
+    /// </summary>
+    private async Task SetLoggerTypes()
+    { 
+        await Task.Run(() =>
         {
-            if (Enum.TryParse<DebugLogType>(logTypeName, ignoreCase: true, out DebugLogType logType))
+            while (Plugin.ConfigurationHandler == null) Task.Delay(1);
+            
+            string logTypesString = Plugin.ConfigurationHandler.VisibleLogTypes;
+            string[] logTypesNames = logTypesString.Split([", "], StringSplitOptions.None);
+        
+            _logTypeMap.Clear();
+            foreach (string logTypeName in logTypesNames)
             {
-                _logTypeMap.Add(logType);
+                if (Enum.TryParse<DebugLogType>(logTypeName, ignoreCase: true, out DebugLogType logType))
+                {
+                    _logTypeMap.Add(logType);
+                }
+                else
+                {
+                    Plugin.Logger.LogInfo($"Invalid enum name found while setting up Logger: '{logTypeName}'. Check your configuration file!");
+                }
             }
-            else
-            {
-                Plugin.Logger.LogInfo($"Invalid enum name found while setting up Logger: '{logTypeName}'. Check your configuration file!");
-            }
-        }
+        });
     }
 
     /// <summary>
