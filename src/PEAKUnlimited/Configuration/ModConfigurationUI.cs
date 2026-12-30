@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using PEAKUnlimited.Localisation;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -19,8 +20,8 @@ public class ModConfigurationUI : MenuWindow
     private GUIStyle _hintStyle;
     private GUIStyle _buttonStyle;
 
-    private string titleText = "PEAK Unlimited Settings | v" + Plugin.Version;
-    private string hintText = "Tab or ↑/↓:  Move • Enter/Click: Change • Scroll Wheel or ←/→ Arrows: Adjust Numerical Values • +/-: Scale Menu";
+    private string titleText = $"{LocalisationLoader.GetText(LocalisationKeys.ConfigMenu.Title)} | v" + Plugin.Version;
+    private string hintText = LocalisationLoader.GetText(LocalisationKeys.ConfigMenu.Hint);
 
     private int RowHeight = 32;
     private int PanelWidth = 460;
@@ -120,7 +121,7 @@ public class ModConfigurationUI : MenuWindow
         _options = options ?? new List<Option>();
         _selectedIndex = 0;
 
-        hintText = $"{Plugin.ConfigurationHandler.ConfigMenuKey.Value.Split("/")[^1].ToUpper()}: Open/Close • Tab or ↑/↓:  Move • Enter/Click: Change • Scroll Wheel or ←/→ Arrows: Adjust Numerical Values • +/-: Scale Menu";
+        hintText = $"{Plugin.ConfigurationHandler.ConfigMenuKey.Value.Split("/")[^1].ToUpper()}: {LocalisationLoader.GetText(LocalisationKeys.ConfigMenu.Hint)}";
     }
 
     private void EnsureStyles()
@@ -174,7 +175,7 @@ public class ModConfigurationUI : MenuWindow
                     Plugin.Logger.LogInfo($"Rebound {_bindingTarget.Label} to {controlPath}");
 
                     _waitingForBinding = false;
-                    hintText = $"{_bindingTarget.DisplayValue()}: Open/Close • Tab or ↑/↓:  Move • Enter/Click: Change • Scroll Wheel or ←/→ Arrows: Adjust Numerical Values • +/-: Scale Menu";
+                    hintText = $"{_bindingTarget.DisplayValue()}: {LocalisationLoader.GetText(LocalisationKeys.ConfigMenu.Hint)}";
                     _bindingTarget = null;
 
                     break;
@@ -355,10 +356,10 @@ public class ModConfigurationUI : MenuWindow
 
             GUI.enabled = !option.IsDisabled();
 
-            if (option.Label == "Menu Key" && _waitingForBinding)
+            if (option.Label == LocalisationLoader.GetText(LocalisationKeys.Options.MenuKey) && _waitingForBinding)
             {
                 DrawWaitingOverlay(rowRect);
-                GUI.Button(rowRect, "Press any key...", _rowStyle);
+                GUI.Button(rowRect, LocalisationLoader.GetText(LocalisationKeys.ConfigMenu.AnyKey), _rowStyle);
             }
             else if (GUI.Button(rowRect, $"{option.Label}: {option.DisplayValue()}", _rowStyle))
             {
