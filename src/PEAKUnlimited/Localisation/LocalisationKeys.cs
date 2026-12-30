@@ -32,7 +32,7 @@ public static class LocalisationKeys
         public const string StartedWith = "summary_started_with";
         public const string PluginTitle = "summary_plugin_title";
         public const string ConfigureWith = "summary_configure_with";
-        public const string Enabled = "Enabled";
-        public const string Disabled = "Disabled";
+        public const string Enabled = "summary_enabled";
+        public const string Disabled = "summary_disabled";
     }
 }
