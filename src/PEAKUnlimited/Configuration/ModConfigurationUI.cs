@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Linq;
 using BepInEx.Logging;
 using PEAKUnlimited.Localisation;
 using PEAKUnlimited.Util.Debugging;
@@ -23,8 +24,8 @@ public class ModConfigurationUI : MenuWindow
     private GUIStyle _hintStyle;
     private GUIStyle _buttonStyle;
 
-    private string _titleText = $"{LocalisationLoader.GetText(LocalisationKeys.ConfigMenu.Title)} | v" + Plugin.Version;
-    private string _hintText = LocalisationLoader.GetText(LocalisationKeys.ConfigMenu.Hint);
+    private string TitleText => $"{LocalisationLoader.GetText(LocalisationKeys.ConfigMenu.Title)} | v" + Plugin.Version;
+    private string _hintTextPrefix = "";
 
     private int _rowHeight = 32;
     private int _panelWidth = 460;
@@ -39,6 +40,15 @@ public class ModConfigurationUI : MenuWindow
     private const int ButtonHintSpacing = 4;
 
     public static ModConfigurationUI Instance;
+
+    private string GetAndSetHintText(string prefix = "")
+    {
+        if (prefix != "")
+        {
+            _hintTextPrefix = prefix;
+        }
+        return $"{_hintTextPrefix} {LocalisationLoader.GetText(LocalisationKeys.ConfigMenu.Hint)}";
+    }
 
     private void Awake()
     {
@@ -71,7 +81,7 @@ public class ModConfigurationUI : MenuWindow
 
     private void CalculatePanelWidth()
     {
-        float maxWidth = _titleStyle.CalcSize(new GUIContent(_titleText)).x;
+        float maxWidth = _titleStyle.CalcSize(new GUIContent(TitleText)).x;
 
         foreach (Option option in _options)
         {
@@ -93,7 +103,7 @@ public class ModConfigurationUI : MenuWindow
         int testWidth = 200;
         while (testWidth < Screen.width - _pad * 2)
         {
-            float h = _hintStyle.CalcHeight(new GUIContent(_hintText), testWidth);
+            float h = _hintStyle.CalcHeight(new GUIContent(GetAndSetHintText()), testWidth);
             if (h <= maxAllowedHeight)
                 return testWidth;
 
@@ -124,7 +134,7 @@ public class ModConfigurationUI : MenuWindow
         _options = options ?? new List<Option>();
         _selectedIndex = 0;
 
-        _hintText = $"{Plugin.ConfigurationHandler.ConfigMenuKey.Value.Split("/")[^1].ToUpper()}: {LocalisationLoader.GetText(LocalisationKeys.ConfigMenu.Hint)}";
+        GetAndSetHintText(Plugin.ConfigurationHandler.ConfigMenuKey.Value.Split("/")[^1].ToUpperInvariant() + ":");
     }
 
     private void EnsureStyles()
@@ -178,7 +188,7 @@ public class ModConfigurationUI : MenuWindow
                     UnlimitedLogger.GetInstance().DebugMessage(LogLevel.Info, DebugLogType.ConfigurationLogic, $"Rebound {_bindingTarget.Label} to {controlPath}");
 
                     _waitingForBinding = false;
-                    _hintText = $"{_bindingTarget.DisplayValue()}: {LocalisationLoader.GetText(LocalisationKeys.ConfigMenu.Hint)}";
+                    GetAndSetHintText(_bindingTarget.DisplayValue() + ":");
                     _bindingTarget = null;
 
                     break;
@@ -306,9 +316,9 @@ public class ModConfigurationUI : MenuWindow
 
         CalculatePanelWidth();
 
-        float titleHeight = _titleStyle.CalcHeight(new GUIContent(_titleText), _panelWidth - _pad * 2);
+        float titleHeight = _titleStyle.CalcHeight(new GUIContent(TitleText), _panelWidth - _pad * 2);
         float rowsHeight = _options.Count * (_rowHeight + 4);
-        float hintHeight = _hintStyle.CalcHeight(new GUIContent(_hintText), _panelWidth - _pad * 2);
+        float hintHeight = _hintStyle.CalcHeight(new GUIContent(GetAndSetHintText()), _panelWidth - _pad * 2);
 
         int panelHeight = _pad
                           + (int)titleHeight
@@ -333,7 +343,7 @@ public class ModConfigurationUI : MenuWindow
             titleHeight
         );
 
-        GUI.Label(titleRect, _titleText, _titleStyle);
+        GUI.Label(titleRect, TitleText, _titleStyle);
 
         float y = titleRect.yMax + 8;
 
@@ -382,7 +392,7 @@ public class ModConfigurationUI : MenuWindow
             hintHeight
         );
 
-        GUI.Label(hintRect, _hintText, _hintStyle);
+        GUI.Label(hintRect, GetAndSetHintText(), _hintStyle);
 
         float buttonY = hintRect.yMax + ButtonHintSpacing;
 
