@@ -85,7 +85,7 @@ public class ModConfigurationUI : MenuWindow
 
         foreach (Option option in _options)
         {
-            float w = _rowStyle.CalcSize(new GUIContent($"{option.Label}: {option.DisplayValue()}")).x;
+            float w = _rowStyle.CalcSize(new GUIContent($"{option.Label} {option.DisplayValue()}")).x;
             if (w > maxWidth) maxWidth = w;
         }
 
@@ -134,7 +134,7 @@ public class ModConfigurationUI : MenuWindow
         _options = options ?? new List<Option>();
         _selectedIndex = 0;
 
-        GetAndSetHintText(Plugin.ConfigurationHandler.ConfigMenuKey.Value.Split("/")[^1].ToUpperInvariant() + ":");
+        GetAndSetHintText(Plugin.ConfigurationHandler.ConfigMenuKey.Value.Split("/")[^1].ToUpperInvariant());
     }
 
     private void EnsureStyles()
@@ -188,7 +188,7 @@ public class ModConfigurationUI : MenuWindow
                     UnlimitedLogger.GetInstance().DebugMessage(LogLevel.Info, DebugLogType.ConfigurationLogic, $"Rebound {_bindingTarget.Label} to {controlPath}");
 
                     _waitingForBinding = false;
-                    GetAndSetHintText(_bindingTarget.DisplayValue() + ":");
+                    GetAndSetHintText(_bindingTarget.DisplayValue());
                     _bindingTarget = null;
 
                     break;
@@ -374,7 +374,7 @@ public class ModConfigurationUI : MenuWindow
                 DrawWaitingOverlay(rowRect);
                 GUI.Button(rowRect, LocalisationLoader.GetText(LocalisationKeys.ConfigMenu.AnyKey), _rowStyle);
             }
-            else if (GUI.Button(rowRect, $"{option.Label}: {option.DisplayValue()}", _rowStyle))
+            else if (GUI.Button(rowRect, $"{option.Label} {option.DisplayValue()}", _rowStyle))
             {
                 if (!option.IsDisabled())
                     ToggleSelected();

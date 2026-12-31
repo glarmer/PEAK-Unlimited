@@ -52,7 +52,7 @@ public static class LocalisationLoader
             if (string.IsNullOrEmpty(text))
             {
                 UnlimitedLogger.GetInstance().DebugMessage(LogLevel.Warning,DebugLogType.LocalisationLogic,$"String ID: {id} for language {nameof(LocalizedText.CURRENT_LANGUAGE)} is missing from the Localisations.csv (translation missing). Please reach out on GitHub if you would be interested in helping translate this!");
-                text = "Translation Missing:" + LocalizedText.GetText(id, LocalizedText.Language.English);
+                text = "(Translation Missing)" + LocalizedText.GetText(id, LocalizedText.Language.English);
             }
         } catch (IndexOutOfRangeException)
         {
